@@ -1,0 +1,3 @@
+# OpenGame Skyline Courier gameplay and artwork
+
+The fourth `Chạy / Run` mode embeds the actual `Skyline Courier` gameplay from [nexu-io/opengame](https://github.com/nexu-io/opengame/tree/main/templates/games/skyline-courier), including its rooftop platforming, deliveries, timer, touch controls, sounds, and original `city.webp` / `courier.webp` artwork. The template source and SDK are adapted for a sandboxed offline iframe, localized through a parent-page bridge, and bundled with their image assets in `dist/semaphore-hero.html`; the other Semaphore learning modes remain unchanged. OpenGame material is licensed under Apache License 2.0; see `LICENSE-OpenGame.txt`.

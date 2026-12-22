@@ -1,0 +1,65 @@
+[
+  {
+    "id": "gdpt-huynh-truong-male",
+    "role": "gdpt-huynh-truong",
+    "nameKey": "gdptHuynhTruong",
+    "genderVariant": "male",
+    "adult": true,
+    "palette": {
+      "skin": "#e9bd98",
+      "hair": "#26354d",
+      "shirt": "#8EA7C4",
+      "pants": "#1F3A68",
+      "hat": "#1F3A68",
+      "socks": "#8EA7C4",
+      "shoes": "#ffffff"
+    },
+    "clothing": {
+      "top": "leader-scout-shirt",
+      "sleeves": "short",
+      "collar": "scout",
+      "bottom": "shorts",
+      "headwear": "tu-an",
+      "suspenders": false,
+      "socks": true,
+      "rolePatch": true,
+      "footwear": "shoes"
+    },
+    "flagColors": ["#d62828", "#ffffff"],
+    "flagSplit": "diagonal",
+    "badge": {
+      "optional": true,
+      "enabledByDefault": false
+    }
+  },
+  {
+    "id": "gdpt-huynh-truong-female",
+    "role": "gdpt-huynh-truong",
+    "nameKey": "gdptHuynhTruong",
+    "genderVariant": "female",
+    "adult": true,
+    "palette": {
+      "skin": "#e9bd98",
+      "hair": "#26354d",
+      "shirt": "#8EA7C4",
+      "pants": "#1F3A68",
+      "shoes": "#ffffff"
+    },
+    "clothing": {
+      "top": "leader-camp-shirt",
+      "sleeves": "long",
+      "collar": "scout",
+      "bottom": "trousers",
+      "headwear": "none",
+      "suspenders": false,
+      "rolePatch": true,
+      "footwear": "sandals"
+    },
+    "flagColors": ["#d62828", "#ffffff"],
+    "flagSplit": "diagonal",
+    "badge": {
+      "optional": true,
+      "enabledByDefault": false
+    }
+  }
+]

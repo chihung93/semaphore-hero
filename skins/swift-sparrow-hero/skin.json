@@ -1,0 +1,29 @@
+{
+  "id": "swift-sparrow-hero",
+  "role": "swift-sparrow-hero",
+  "nameKey": "heroSparrow",
+  "genderVariant": "neutral",
+  "species": "sparrow",
+  "palette": {
+    "skin": "#d8a35d",
+    "hair": "#684321",
+    "shirt": "#1F3A68",
+    "pants": "#8EA7C4",
+    "shoes": "#ffffff"
+  },
+  "clothing": {
+    "top": "original-hero-suit",
+    "sleeves": "long",
+    "bottom": "trousers",
+    "headwear": "none",
+    "suspenders": false,
+    "rolePatch": false,
+    "footwear": "shoes"
+  },
+  "flagColors": ["#d62828", "#ffffff"],
+  "flagSplit": "diagonal",
+  "badge": {
+    "optional": true,
+    "enabledByDefault": false
+  }
+}

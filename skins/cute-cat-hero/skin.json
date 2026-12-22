@@ -1,0 +1,20 @@
+{
+  "id": "cute-cat-hero",
+  "role": "cute-cat-hero",
+  "nameKey": "heroCat",
+  "genderVariant": "neutral",
+  "species": "cat",
+  "palette": {
+    "skin": "#ffe2b8",
+    "ear": "#f3a5b6",
+    "shirt": "#a9d8f2",
+    "pants": "#6682a6"
+  },
+  "clothing": {},
+  "flagColors": ["#d62828", "#ffffff"],
+  "flagSplit": "diagonal",
+  "badge": {
+    "optional": false,
+    "enabledByDefault": false
+  }
+}

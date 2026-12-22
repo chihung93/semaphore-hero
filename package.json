@@ -1,0 +1,16 @@
+{
+  "name": "semaphore-hero",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build:single": "node scripts/build-single.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}
