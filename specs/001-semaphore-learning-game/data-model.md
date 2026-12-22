@@ -19,15 +19,15 @@
 
 ### Character Skin
 
-- **Purpose**: Cấu hình dữ liệu cho một trong năm lựa chọn nhân vật gốc và các biến thể tạo hình GĐPT.
-- **Fields**: `id`, `role`, `nameKey`, `genderVariant` (nếu có), `palette`, `clothing`, `flagColors`, `flagSplit`, optional `badge`.
-- **Rules**: Renderer dùng cùng logic hình học cho các skin; màu áo lam `#8EA7C4`, xanh đậm `#1F3A68`, cờ đỏ-trắng. `nameKey` tham chiếu bản dịch trong `data/i18n.json`, không lưu chuỗi giao diện trong skin file. Huy hiệu hoa sen là optional/off by default; khăn quàng không có trong bản hiện tại. Nhân vật và biểu trưng phải tuân theo các Clarifications và constitution.
+- **Purpose**: Cấu hình nhân vật duy nhất đang phát hành là `Cute Semaphore Cat`.
+- **Fields**: `id`, `role`, `nameKey`, `species`, `palette`, `clothing`, `flagColors`, `flagSplit`, optional `badge`.
+- **Rules**: `nameKey` tham chiếu bản dịch trong `data/i18n.json`. Renderer dùng cùng hệ thống tay/cờ cho mọi tư thế. Mọi nhân vật cũ không còn trong registry đều khôi phục thành `Cute Semaphore Cat`.
 
 ### Player Settings
 
 - **Purpose**: Tùy chọn được khôi phục ở lần mở sau trên cùng thiết bị.
-- **Fields**: `language`, `difficulty`, `characterId`, `genderVariant`, `secondsPerSignal`, `repeatCount`, `repeatMode` (`perPhrase`/`wholeList`), `diacritics` (`strip`/`telex`), `showCurrentText`, `muted`.
-- **Defaults**: `vi`, `easy`, tốc độ 1,2 giây, một lần lặp, bỏ dấu; nhân vật mặc định là skin gốc đầu tiên.
+- **Fields**: `language`, `difficulty`, `characterId`, `secondsPerSignal`, `repeatCount`, `repeatMode` (`perPhrase`/`wholeList`), `diacritics` (`strip`/`telex`), `showCurrentText`, `muted`, `leftArmColor`, `rightArmColor`, `fontId`, `backgroundId`.
+- **Defaults**: `vi`, `easy`, `cute-cat-hero`, `noto-sans`, `current`, tốc độ 1,2 giây, một lần lặp, bỏ dấu, màu tay mặc định trong `src/core/settings.js`.
 - **Validation**: Tốc độ trong `[0.5, 3]`; số lần lặp là số nguyên `[1, 10]`; enum chỉ nhận các giá trị đã liệt kê. Sai dữ liệu lưu trữ thì khôi phục mặc định mà không dừng ứng dụng.
 
 ### Playback Frame and Session

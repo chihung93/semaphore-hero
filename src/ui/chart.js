@@ -32,12 +32,7 @@ export function createChartView({ t, onSelect }) {
   canvas.className = 'character-canvas';
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', t('chartCharacterDescription'));
-  const modelCanvas = document.createElement('canvas');
-  modelCanvas.className = 'character-canvas three-canvas';
-  modelCanvas.hidden = true;
-  modelCanvas.setAttribute('role', 'img');
-  modelCanvas.setAttribute('aria-label', t('chartCharacterDescription'));
-  const positionGuide = createPositionGuide(t, [canvas, modelCanvas]);
+  const positionGuide = createPositionGuide(t, [canvas]);
   const selected = makeElement('p', 'chart-selection', t('chartPrompt'));
   selected.setAttribute('role', 'status');
   selected.setAttribute('aria-live', 'polite');
@@ -98,12 +93,10 @@ export function createChartView({ t, onSelect }) {
   return {
     element: section,
     canvas,
-    modelCanvas,
     positionGuide,
     updateLabels(translator) {
       heading.textContent = translator('chartTitle');
       canvas.setAttribute('aria-label', translator('chartCharacterDescription'));
-      modelCanvas.setAttribute('aria-label', translator('chartCharacterDescription'));
       grid.setAttribute('aria-label', translator('chartTitle'));
       positionGuide.updateLabels(translator);
       for (const signal of getChartSignals()) {

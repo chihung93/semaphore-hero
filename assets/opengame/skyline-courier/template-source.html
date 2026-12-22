@@ -202,7 +202,7 @@ function notice(text){$('notice').textContent=text;$('notice').classList.add('sh
 function line(x,y,x2,y2,col,width=1){ctx.strokeStyle=col;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke()}
 function glow(x,y,r,col){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
 function bg(img){const s=Math.max(W/img.width,H/img.height);ctx.drawImage(img,(W-img.width*s)/2,(H-img.height*s)/2,img.width*s,img.height*s)}
-function text(s,x,y,size=16,col='#e6ebdc',align='left'){ctx.fillStyle=col;ctx.font=size+'px Georgia';ctx.textAlign=align;ctx.fillText(s,x,y)}
+function text(s,x,y,size=16,col='#e6ebdc',align='left'){if(window.__SEMAPHORE_CANVAS_FONT_READY__===false)return;const family=getComputedStyle(document.documentElement).getPropertyValue('--game-font-family').trim()||getComputedStyle(document.body).fontFamily;ctx.fillStyle=col;ctx.font=size+'px '+family;ctx.textAlign=align;ctx.fillText(s,x,y)}
 function box(x,y,w,h,col,r=8){ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function setState(s){state=s;document.body.dataset.state=s}
 function begin(){if(!ready)return;wake();keys.clear();particles.length=0;floats.length=0;shake=0;clock=0;reset();setState('play');$('menu').hidden=true;$('pauseButton').textContent='Ⅱ Pause';$('pauseButton').setAttribute('aria-label','Pause game');canvas.focus({preventScroll:true});last=performance.now();tone(480,.2);hud()}

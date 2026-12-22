@@ -52,12 +52,68 @@ test('renders 2D heroes directly at device resolution with two visible flag pole
   assert.equal(context.calls.some(([name]) => name === 'drawImage'), false);
 });
 
-test('renders ANBG hand positions on the correct viewer sides for both 2D character styles', () => {
+test('colors the anatomical left arm on screen-right without recoloring hands, flags, or body', () => {
+  const previousWindow = globalThis.window;
+  globalThis.window = { devicePixelRatio: 1 };
+  const skin = { species: 'cat', palette: {}, clothing: {}, flagColors: ['#d62828', '#ffffff'] };
+  const shoulderOffset = 20;
+  const customColors = { left: '#ff0000', right: '#0000ff' };
+
+  function drawWithColors(armColors) {
+    const context = makeContext();
+    const canvas = {
+      width: 0,
+      height: 0,
+      getContext: () => context,
+      getBoundingClientRect: () => ({ width: 300, height: 290 }),
+    };
+    drawCharacterFrame(canvas, skin, semaphore.R, semaphore.R, 1, true, { armColors });
+    const armShafts = context.calls.flatMap(([name, color], index) => {
+      if (name !== 'strokeStyle') return [];
+      const path = context.calls.slice(0, index).reverse();
+      const move = path.find(([call]) => call === 'moveTo');
+      const line = path.find(([call]) => call === 'lineTo');
+      if (!move || !line || Math.hypot(line[1] - move[1], line[2] - move[2]) < 50) return [];
+      if (Math.abs(Math.abs(move[1] - 150) - shoulderOffset) > 0.001) return [];
+      return [{ color, screenSide: move[1] < 150 ? 'left' : 'right' }];
+    });
+    return { context, armShafts };
+  }
+
+  try {
+    const { context, armShafts } = drawWithColors(customColors);
+    assert.deepEqual(armShafts.filter(({ screenSide }) => screenSide === 'left').map(({ color }) => color), [
+      '#100e20', '#ffffff', customColors.right,
+    ]);
+    assert.deepEqual(armShafts.filter(({ screenSide }) => screenSide === 'right').map(({ color }) => color), [
+      '#100e20', '#ffffff', customColors.left,
+    ]);
+
+    const leftOnly = drawWithColors({ left: customColors.left, right: null }).armShafts;
+    assert.deepEqual(leftOnly.filter(({ screenSide }) => screenSide === 'left').map(({ color }) => color), [
+      '#100e20', '#a9d8f2',
+    ]);
+    assert.deepEqual(leftOnly.filter(({ screenSide }) => screenSide === 'right').map(({ color }) => color), [
+      '#100e20', '#ffffff', customColors.left,
+    ]);
+
+    let fillColor = '';
+    const recoloredFill = context.calls.some(([name, color]) => {
+      if (name === 'fillStyle') fillColor = color;
+      return ['fill', 'fillRect', 'fillText'].includes(name) && Object.values(customColors).includes(fillColor);
+    });
+    assert.equal(recoloredFill, false);
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+  }
+});
+
+test('renders ANBG hand positions on the correct viewer sides for Cute Semaphore Cat', () => {
   const previousWindow = globalThis.window;
   globalThis.window = { devicePixelRatio: 1 };
   const characters = [
     { skin: { species: 'cat', palette: {}, clothing: {}, flagColors: ['#d62828', '#ffffff'] }, shoulderOffset: 20, shoulderY: 290 * 0.49, armLength: 76 },
-    { skin: { palette: {}, clothing: {}, flagColors: ['#d62828', '#ffffff'] }, shoulderOffset: 21, shoulderY: 290 * 0.41, armLength: 90 },
   ];
   const diagonal = Math.SQRT1_2;
   const poses = [
@@ -117,7 +173,6 @@ test('draws the complete face behind both arm shafts and flags and hands in fron
   globalThis.window = { devicePixelRatio: 1 };
   const characters = [
     { skin: { species: 'cat', palette: {}, clothing: {}, flagColors: ['#d62828', '#ffffff'] }, shoulderOffset: 20, shoulderY: 290 * 0.49 },
-    { skin: { species: 'sparrow', palette: {}, clothing: { headwear: 'tu-an' }, flagColors: ['#d62828', '#ffffff'] }, shoulderOffset: 21, shoulderY: 290 * 0.41 },
   ];
   const rest = semaphore.REST;
   const poses = ['K', 'D', 'J', 'P', 'T', 'V', 'NUMBER', 'O', 'W', 'X'].map((token) => semaphore[token]);
@@ -136,17 +191,12 @@ test('draws the complete face behind both arm shafts and flags and hands in fron
 
           drawCharacterFrame(canvas, skin, rest, pose, progress);
 
-          const shirtColor = skin.species === 'cat' ? '#a9d8f2' : '#2d5b9a';
+          const shirtColor = '#a9d8f2';
           const torsoIndex = context.calls.findIndex(([name, color]) => name === 'fillStyle' && color === shirtColor);
-          const faceStart = skin.species === 'cat'
-            ? context.calls.findIndex(([name, x, y]) => name === 'moveTo'
-              && Math.abs(x - 116) < 0.001 && Math.abs(y - (290 * 0.34 - 13)) < 0.001)
-            : context.calls.findIndex(([name, x, y, radiusX]) => name === 'ellipse'
-              && x === 150 && Math.abs(y - (290 * 0.22 + 21)) < 0.001 && radiusX === 22);
-          const faceEnd = skin.species === 'cat'
-            ? context.calls.findIndex(([name, x, y]) => name === 'quadraticCurveTo'
-              && Math.abs(x - 144) < 0.001 && Math.abs(y - (290 * 0.34 + 17)) < 0.001)
-            : context.calls.findIndex(([name, color]) => name === 'fillStyle' && color === '#d97925');
+          const faceStart = context.calls.findIndex(([name, x, y]) => name === 'moveTo'
+            && Math.abs(x - 116) < 0.001 && Math.abs(y - (290 * 0.34 - 13)) < 0.001);
+          const faceEnd = context.calls.findIndex(([name, x, y]) => name === 'quadraticCurveTo'
+            && Math.abs(x - 144) < 0.001 && Math.abs(y - (290 * 0.34 + 17)) < 0.001);
           const flagStart = context.calls.findIndex(([name, color]) => name === 'strokeStyle' && color === '#d8a656');
           const armStarts = context.calls.flatMap(([name, x, y], index) => name === 'moveTo'
             && (Math.abs(x - (150 - shoulderOffset)) < 0.001 || Math.abs(x - (150 + shoulderOffset)) < 0.001)
@@ -154,9 +204,9 @@ test('draws the complete face behind both arm shafts and flags and hands in fron
 
           assert.ok(torsoIndex >= 0 && torsoIndex < faceStart, `${skin.species} ${pose.token} face remains in front of the torso`);
           assert.ok(faceEnd >= 0, `${skin.species} ${pose.token} face is drawn`);
-          assert.equal(armStarts.length, 4, `${skin.species} ${pose.token} draws both complete arm shafts before the flags`);
-          assert.ok(armStarts.every((index) => index > faceEnd), `${skin.species} ${pose.token} arms are in front of the complete face`);
-          assert.ok(armStarts.every((index) => index < flagStart), `${skin.species} ${pose.token} hands and flags are in front of both arms`);
+          assert.equal(armStarts.length, 4, `${pose.token} draws both arm shafts before the flags`);
+          assert.ok(armStarts.every((index) => index > faceEnd), `${pose.token} arms are in front of the complete face`);
+          assert.ok(armStarts.every((index) => index < flagStart), `${pose.token} hands and flags are in front of both arms`);
         }
       }
     }

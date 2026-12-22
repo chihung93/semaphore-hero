@@ -41,3 +41,13 @@ test('localization bridge renders translated HUD labels as text, not HTML', () =
   assert.match(bridge, /\.replaceChildren\(/);
   assert.match(bridge, /\.textContent\s*=/);
 });
+
+test('courier bridge loads the selected bundled font and Vietnamese specimen before canvas text', () => {
+  const bridge = createSkylineBridgeScript('@font-face { font-family: "Noto Sans"; src: url(data:font/ttf;base64,AA==); }');
+
+  assert.match(bridge, /fontStyles = .*@font-face/);
+  assert.match(bridge, /document\.fonts\.load/);
+  assert.match(bridge, /Tiếng Việt: Ắ Ằ Ẵ Ộ Ữ Đ đ ỷ ợ ngã rẽ/);
+  assert.match(bridge, /__SEMAPHORE_CANVAS_FONT_READY__/);
+  assert.match(template, /ctx\.font=size\+'px '\+family/);
+});

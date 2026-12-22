@@ -1,5 +1,7 @@
-import { getSkins } from '../render/skins.js';
-import { characterModels } from '../render/model-catalog.js';
+import { getSkin, getSkins } from '../render/skins.js';
+import { gameFonts, vietnameseFontSample } from '../core/fonts.js';
+import { gameBackgrounds } from '../core/backgrounds.js';
+import { defaultSelectedNumberColors } from './position-guide.js';
 
 function makeField(labelKey, control, t) {
   const label = document.createElement('label');
@@ -24,6 +26,123 @@ function makeSelect(id, options, value, t) {
   return select;
 }
 
+function makeColorField(key, settingKey, value, t, onChange) {
+  const field = document.createElement('div');
+  field.className = 'color-setting-field';
+  const caption = document.createElement('span');
+  caption.id = `${settingKey}-label`;
+  caption.textContent = t(key);
+  const picker = document.createElement('input');
+  picker.type = 'color';
+  picker.id = `${settingKey}-setting`;
+  picker.value = value ?? '#a9d8f2';
+  picker.setAttribute('aria-labelledby', caption.id);
+  picker.addEventListener('input', () => onChange(settingKey, picker.value));
+  const reset = document.createElement('button');
+  reset.type = 'button';
+  reset.className = 'color-setting-default secondary-button';
+  reset.textContent = t('defaultColor');
+  reset.addEventListener('click', () => onChange(settingKey, null));
+  field.append(caption, picker, reset);
+
+  return {
+    field,
+    update(nextValue, defaultValue, translate) {
+      caption.textContent = translate(key);
+      picker.value = nextValue ?? defaultValue;
+      picker.setAttribute('aria-label', translate(key));
+      reset.textContent = translate('defaultColor');
+      reset.setAttribute('aria-label', `${translate('defaultColor')} — ${translate(key)}`);
+    },
+  };
+}
+
+function makeFontField(value, onChange, t) {
+  const field = document.createElement('fieldset');
+  field.className = 'font-picker-setting';
+  const legend = document.createElement('legend');
+  legend.textContent = t('font');
+  field.append(legend);
+
+  const options = document.createElement('div');
+  options.className = 'font-picker-options';
+  options.setAttribute('role', 'group');
+  options.setAttribute('aria-label', t('font'));
+  const buttons = gameFonts.map(({ id, name }) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'font-picker-option';
+    button.dataset.fontId = id;
+    button.textContent = name;
+    button.setAttribute('aria-pressed', String(value === id));
+    button.addEventListener('click', () => onChange('fontId', id));
+    options.append(button);
+    return { button, id };
+  });
+  field.append(options);
+
+  const sample = document.createElement('p');
+  sample.className = 'font-vietnamese-sample';
+  sample.textContent = vietnameseFontSample;
+  field.append(sample);
+
+  return {
+    field,
+    update(nextValue, translate) {
+      legend.textContent = translate('font');
+      options.setAttribute('aria-label', translate('font'));
+      for (const { button, id } of buttons) {
+        button.setAttribute('aria-pressed', String(nextValue === id));
+      }
+    },
+  };
+}
+
+function makeBackgroundField(value, onChange, t) {
+  const field = document.createElement('fieldset');
+  field.className = 'background-picker-setting';
+  const legend = document.createElement('legend');
+  legend.textContent = t('background');
+  field.append(legend);
+
+  const options = document.createElement('div');
+  options.className = 'background-picker-options';
+  options.setAttribute('role', 'group');
+  options.setAttribute('aria-label', t('background'));
+  const buttons = gameBackgrounds.map((background) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'background-picker-option';
+    button.setAttribute('aria-label', t(background.nameKey));
+    button.setAttribute('aria-pressed', String(value === background.id));
+    const thumbnail = document.createElement('span');
+    thumbnail.className = 'background-thumbnail';
+    thumbnail.style.backgroundImage = background.art;
+    const name = document.createElement('span');
+    name.className = 'background-name';
+    name.textContent = t(background.nameKey);
+    button.append(thumbnail, name);
+    button.addEventListener('click', () => onChange('backgroundId', background.id));
+    options.append(button);
+    return { button, background, name };
+  });
+  field.append(options);
+
+  return {
+    field,
+    update(nextValue, translate) {
+      legend.textContent = translate('background');
+      options.setAttribute('aria-label', translate('background'));
+      for (const { button, background, name } of buttons) {
+        const label = translate(background.nameKey);
+        name.textContent = label;
+        button.setAttribute('aria-label', label);
+        button.setAttribute('aria-pressed', String(nextValue === background.id));
+      }
+    },
+  };
+}
+
 export function createSettingsPanel({ settings, t, onChange }) {
   const panel = document.createElement('section');
   panel.className = 'settings-panel panel';
@@ -34,10 +153,7 @@ export function createSettingsPanel({ settings, t, onChange }) {
   const grid = document.createElement('div');
   grid.className = 'settings-grid';
   const fieldCaptions = new Map();
-  const characterOptions = [
-    ...new Map(getSkins().map((skin) => [skin.role, skin.nameKey])),
-    ...characterModels.map(({ id, nameKey }) => [id, nameKey]),
-  ];
+  const characterOptions = [...new Map(getSkins().map((skin) => [skin.role, skin.nameKey]))];
 
   function addField(key, control) {
     const field = makeField(key, control, t);
@@ -58,28 +174,23 @@ export function createSettingsPanel({ settings, t, onChange }) {
   character.addEventListener('change', () => onChange('characterId', character.value));
   addField('character', character);
 
-  const gender = makeSelect('gender-setting', [
-    ['male', 'male'],
-    ['female', 'female'],
-  ], settings.genderVariant === 'female' ? 'female' : 'male', t);
-  gender.addEventListener('change', () => onChange('genderVariant', gender.value));
-  const genderField = addField('gender', gender);
 
-  const leftArmColor = document.createElement('input');
-  leftArmColor.type = 'color';
-  leftArmColor.id = 'left-arm-color-setting';
-  leftArmColor.value = settings.leftArmColor;
-  leftArmColor.addEventListener('input', () => onChange('leftArmColor', leftArmColor.value));
-  const leftArmColorField = addField('leftArmColor', leftArmColor);
-  leftArmColorField.classList.add('arm-color-setting');
-
-  const rightArmColor = document.createElement('input');
-  rightArmColor.type = 'color';
-  rightArmColor.id = 'right-arm-color-setting';
-  rightArmColor.value = settings.rightArmColor;
-  rightArmColor.addEventListener('input', () => onChange('rightArmColor', rightArmColor.value));
-  const rightArmColorField = addField('rightArmColor', rightArmColor);
-  rightArmColorField.classList.add('arm-color-setting');
+  const leftArmColor = makeColorField('leftArmColor', 'leftArmColor', settings.leftArmColor, t, onChange);
+  const rightArmColor = makeColorField('rightArmColor', 'rightArmColor', settings.rightArmColor, t, onChange);
+  const selectedNumberBackgroundColor = makeColorField('selectedNumberBackgroundColor', 'selectedNumberBackgroundColor', settings.selectedNumberBackgroundColor, t, onChange);
+  const selectedNumberBorderColor = makeColorField('selectedNumberBorderColor', 'selectedNumberBorderColor', settings.selectedNumberBorderColor, t, onChange);
+  const selectedNumberTextColor = makeColorField('selectedNumberTextColor', 'selectedNumberTextColor', settings.selectedNumberTextColor, t, onChange);
+  grid.append(
+    leftArmColor.field,
+    rightArmColor.field,
+    selectedNumberBackgroundColor.field,
+    selectedNumberBorderColor.field,
+    selectedNumberTextColor.field,
+  );
+  const font = makeFontField(settings.fontId, onChange, t);
+  grid.append(font.field);
+  const background = makeBackgroundField(settings.backgroundId, onChange, t);
+  grid.append(background.field);
 
   const speed = document.createElement('input');
   speed.type = 'range';
@@ -151,6 +262,13 @@ export function createSettingsPanel({ settings, t, onChange }) {
   createRandom.addEventListener('click', () => onChange('createRandom'));
   grid.append(createRandom);
 
+  const resetSettings = document.createElement('button');
+  resetSettings.type = 'button';
+  resetSettings.className = 'secondary-button reset-settings-button';
+  resetSettings.textContent = t('resetToDefault');
+  resetSettings.addEventListener('click', () => onChange('resetToDefault'));
+  grid.append(resetSettings);
+
   panel.append(grid);
 
   return {
@@ -164,7 +282,6 @@ export function createSettingsPanel({ settings, t, onChange }) {
       }
       for (const [control, options] of [
         [difficulty, [['easy', 'easy'], ['medium', 'medium'], ['hard', 'hard']]],
-        [gender, [['male', 'male'], ['female', 'female']]],
         [repeatMode, [['perPhrase', 'repeatPhrase'], ['wholeList', 'repeatList']]],
         [diacritics, [['strip', 'stripDiacritics'], ['telex', 'telexDiacritics']]],
       ]) {
@@ -175,15 +292,18 @@ export function createSettingsPanel({ settings, t, onChange }) {
       }
       difficulty.value = nextSettings.difficulty;
       character.value = nextSettings.characterId;
-      gender.value = nextSettings.genderVariant === 'female' ? 'female' : 'male';
-      const hasGenderVariants = getSkins().some((skin) => skin.role === nextSettings.characterId
-        && (skin.genderVariant === 'male' || skin.genderVariant === 'female'));
-      genderField.hidden = !hasGenderVariants;
-      const hasThreeDimensionalCharacter = characterModels.some(({ id }) => id === nextSettings.characterId);
-      leftArmColorField.hidden = !hasThreeDimensionalCharacter;
-      rightArmColorField.hidden = !hasThreeDimensionalCharacter;
-      leftArmColor.value = nextSettings.leftArmColor;
-      rightArmColor.value = nextSettings.rightArmColor;
+      const selectedSkin = getSkin(nextSettings.characterId);
+      const defaultArmColor = selectedSkin?.armColorDefault
+        ?? selectedSkin?.palette?.shirt
+        ?? selectedSkin?.palette?.skin
+        ?? '#a9d8f2';
+      leftArmColor.update(nextSettings.leftArmColor, defaultArmColor, t);
+      rightArmColor.update(nextSettings.rightArmColor, defaultArmColor, t);
+      selectedNumberBackgroundColor.update(nextSettings.selectedNumberBackgroundColor, defaultSelectedNumberColors.background, t);
+      selectedNumberBorderColor.update(nextSettings.selectedNumberBorderColor, defaultSelectedNumberColors.border, t);
+      selectedNumberTextColor.update(nextSettings.selectedNumberTextColor, defaultSelectedNumberColors.text, t);
+      font.update(nextSettings.fontId, t);
+      background.update(nextSettings.backgroundId, t);
       speed.value = String(nextSettings.secondsPerSignal);
       speedValue.textContent = Number(nextSettings.secondsPerSignal).toFixed(1);
       repeats.value = String(nextSettings.repeatCount);
@@ -194,6 +314,7 @@ export function createSettingsPanel({ settings, t, onChange }) {
       mute.textContent = t(nextSettings.muted ? 'unmute' : 'mute');
       mute.setAttribute('aria-label', mute.textContent);
       createRandom.textContent = t('createRandom');
+      resetSettings.textContent = t('resetToDefault');
     },
   };
 }

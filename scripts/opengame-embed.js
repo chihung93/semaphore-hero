@@ -1,8 +1,42 @@
-export function createSkylineBridgeScript() {
+import { defaultFontId, fontIds, vietnameseFontSample } from '../src/core/fonts.js';
+
+export function createSkylineBridgeScript(fontCss = '') {
   return `<script>
 (() => {
+  const fontStyles = ${JSON.stringify(fontCss)};
+  const availableFontIds = ${JSON.stringify(fontIds)};
+  const defaultFontId = ${JSON.stringify(defaultFontId)};
+  const fontSample = ${JSON.stringify(vietnameseFontSample)};
+  const fontStyle = document.createElement('style');
+  fontStyle.textContent = fontStyles;
+  document.head.append(fontStyle);
+  window.__SEMAPHORE_CANVAS_FONT_READY__ = false;
+  let activeFontId = null;
   let strings = {};
   let hostPaused = false;
+
+  async function applyFont(fontId) {
+    const selectedFontId = availableFontIds.includes(fontId) ? fontId : defaultFontId;
+    if (activeFontId === selectedFontId && window.__SEMAPHORE_CANVAS_FONT_READY__) return;
+    document.documentElement.dataset.fontId = selectedFontId;
+    window.__SEMAPHORE_CANVAS_FONT_READY__ = false;
+    const family = getComputedStyle(document.documentElement).getPropertyValue('--game-font-family').trim();
+    try {
+      await Promise.all([400, 700].map((weight) => document.fonts.load(
+        weight + ' 16px ' + family,
+        fontSample,
+      )));
+      activeFontId = selectedFontId;
+      window.__SEMAPHORE_CANVAS_FONT_READY__ = true;
+    } catch {
+      if (selectedFontId !== defaultFontId) {
+        await applyFont(defaultFontId);
+      } else {
+        activeFontId = defaultFontId;
+        window.__SEMAPHORE_CANVAS_FONT_READY__ = true;
+      }
+    }
+  }
 
   function copy(key, values = {}) {
     let value = String(strings[key] ?? key);
@@ -141,6 +175,7 @@ export function createSkylineBridgeScript() {
     const data = event.data;
     if (data?.type === 'semaphore-runner-language') {
       strings = { ...data.strings, language: data.language };
+      if (data.fontId !== activeFontId) void applyFont(data.fontId);
       applyLanguage();
     } else if (data?.type === 'semaphore-runner-active') {
       if (!data.active && state === 'play') {

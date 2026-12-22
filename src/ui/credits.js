@@ -1,0 +1,49 @@
+import { gameFonts } from '../core/fonts.js';
+
+function makeLink(url, label) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = label;
+  return link;
+}
+
+export function createCreditsView(t) {
+  const section = document.createElement('section');
+  section.className = 'credits-view panel';
+  section.hidden = true;
+
+  const heading = document.createElement('h2');
+  const artSource = document.createElement('p');
+  artSource.className = 'credits-art-source';
+  const packUrl = document.createElement('p');
+  const artDecision = document.createElement('p');
+  const fontsHeading = document.createElement('h3');
+  const fontList = document.createElement('ul');
+  fontList.className = 'credits-font-list';
+  section.append(heading, artSource, packUrl, artDecision, fontsHeading, fontList);
+
+  function update() {
+    heading.textContent = t('creditsTitle');
+    artSource.textContent = t('creditsCharacterArtSource');
+    packUrl.textContent = t('creditsPackUrl');
+    artDecision.textContent = t('creditsArtNotUsed');
+    fontsHeading.textContent = t('creditsFontsHeading');
+    fontList.replaceChildren(...gameFonts.map((font) => {
+      const item = document.createElement('li');
+      const name = document.createElement('strong');
+      name.textContent = font.name;
+      item.append(name, document.createTextNode(` — ${font.author} — ${font.license} · `));
+      item.append(
+        makeLink(font.sourceUrl, t('creditsSourceLabel')),
+        document.createTextNode(' · '),
+        makeLink(font.licenseUrl, t('creditsLicenseLabel')),
+      );
+      return item;
+    }));
+  }
+
+  update();
+  return { element: section, update };
+}

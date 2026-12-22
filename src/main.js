@@ -6,28 +6,34 @@ import { pickRandomPhrases } from './core/random.js';
 import { restoreSettings } from './core/settings.js';
 import { semaphore } from '../data/semaphore.js';
 import { drawCharacterFrame } from './render/renderer.js';
-import { characterModels } from './render/model-catalog.js';
 import { getSkin, getSkins } from './render/skins.js';
-import { createThreeHeroView } from './render/three-hero.js';
 import { interpolatePosition, transitionProgress } from './render/tween.js';
 import { playFlagSwish, setMuted } from './audio/sfx.js';
 import { createPlayerView } from './ui/player.js';
 import { createChartView } from './ui/chart.js';
+import { applySelectedNumberColors } from './ui/position-guide.js';
 import { createQuizView } from './ui/quiz.js';
 import { createRunnerView } from './ui/runner.js';
 import { createSettingsPanel } from './ui/settings.js';
+import { applyGameFont } from './ui/font-loader.js';
+import { applyGameBackground } from './ui/background.js';
+import { createCreditsView } from './ui/credits.js';
 import { readStored, writeStored } from './ui/storage.js';
 import { translate } from './ui/i18n.js';
 
+async function initializeGame() {
 const app = document.querySelector('#app');
 const storedSettings = readStored('settings', null);
-const threeDimensionalCharacterIds = new Set(characterModels.map(({ id }) => id));
-const availableCharacterIds = [...new Set([
-  ...getSkins().map((skin) => skin.role),
-  ...characterModels.map(({ id }) => id),
-])];
+const availableCharacterIds = [...new Set(getSkins().map((skin) => skin.role))];
 const settings = restoreSettings(storedSettings.value, availableCharacterIds);
+settings.fontId = await applyGameFont(settings.fontId);
 let settingsPersistent = storedSettings.persistent;
+settings.backgroundId = applyGameBackground(settings.backgroundId);
+applySelectedNumberColors(
+  settings.selectedNumberBackgroundColor,
+  settings.selectedNumberBorderColor,
+  settings.selectedNumberTextColor,
+);
 setMuted(settings.muted);
 const phraseBank = { vi: vietnamesePhrases, en: englishPhrases };
 const t = (key, values) => translate(settings.language, key, values);
@@ -69,7 +75,10 @@ chartTab.setAttribute('aria-pressed', 'false');
 const courierTab = makeElement('button', 'view-tab', t('navCourier'));
 courierTab.type = 'button';
 courierTab.setAttribute('aria-pressed', 'false');
-navigation.append(learnTab, quizTab, chartTab, courierTab);
+const creditsTab = makeElement('button', 'view-tab', t('navCredits'));
+creditsTab.type = 'button';
+creditsTab.setAttribute('aria-pressed', 'false');
+navigation.append(learnTab, quizTab, chartTab, courierTab, creditsTab);
 const player = createPlayerView(t);
 const settingsPanel = createSettingsPanel({
   settings,
@@ -87,8 +96,9 @@ const chartView = createChartView({
   t,
   onSelect: showChartSignal,
 });
-const courierView = createRunnerView(t);
-app?.replaceChildren(header, navigation, learningPanel, quizView.element, chartView.element, courierView.element);
+const courierView = createRunnerView(t, () => settings.fontId);
+const creditsView = createCreditsView(t);
+app?.replaceChildren(header, navigation, learningPanel, quizView.element, chartView.element, courierView.element, creditsView.element);
 
 let frames = [];
 let sessionPhrases = [];
@@ -106,52 +116,7 @@ let chartPose = { leftPosition: 0, rightPosition: 0 };
 let chartCurrentPose = { ...chartPose };
 let playerPose = { leftPosition: 0, rightPosition: 0 };
 let currentView = 'learn';
-let playerModelReady = false;
-let chartModelReady = false;
-let quizModelReady = false;
 let audioUnavailable = false;
-
-const playerThree = createThreeHeroView(player.modelCanvas, {
-  onReady() {
-    playerModelReady = true;
-    playerThree.setModel(settings.characterId);
-    syncCharacterMode();
-    renderPlayerPose(playerPose, playerPose, 1, true);
-  },
-  onUnavailable() {
-    playerModelReady = false;
-    playerThree.setActive(false);
-    syncCharacterMode();
-  },
-});
-const chartThree = createThreeHeroView(chartView.modelCanvas, {
-  onReady() {
-    chartModelReady = true;
-    chartThree.setModel(settings.characterId);
-    syncCharacterMode();
-    renderChartPose(chartPose, chartPose, 1, true);
-  },
-  onUnavailable() {
-    chartModelReady = false;
-    chartThree.setActive(false);
-    syncCharacterMode();
-  },
-});
-const quizThree = createThreeHeroView(quizView.modelCanvas, {
-  onReady() {
-    quizModelReady = true;
-    quizThree.setModel(settings.characterId);
-    quizView.setThreeReady(true);
-    syncCharacterMode();
-  },
-  onUnavailable() {
-    quizModelReady = false;
-    quizView.setThreeReady(false);
-    quizThree.setActive(false);
-    syncCharacterMode();
-  },
-});
-quizView.setThreeRenderer(quizThree);
 
 function chooseSamples() {
   return pickRandomPhrases(phraseBank, {
@@ -178,27 +143,20 @@ function refreshLocalizedInterface() {
   quizTab.textContent = t('navQuiz');
   chartTab.textContent = t('navChart');
   courierTab.textContent = t('navCourier');
+  creditsTab.textContent = t('navCredits');
   player.updateLabels(t);
   settingsPanel.update(settings);
   quizView.updateLabels(t);
   chartView.updateLabels(t);
   courierView.updateLabels(t);
+  creditsView.update();
   document.title = t('appTitle');
 }
 
-function usesThreeDimensionalHero() {
-  return threeDimensionalCharacterIds.has(settings.characterId);
-}
-
 function renderPlayerPose(fromPose, toPose = fromPose, progress = 1, reducedMotion = false) {
-  const useThree = usesThreeDimensionalHero() && playerModelReady;
-  player.canvas.hidden = useThree;
-  player.modelCanvas.hidden = !useThree;
-  if (useThree) {
-    playerThree.setPose(fromPose, toPose, progress, reducedMotion);
-  } else {
-    drawCharacterFrame(player.canvas, getSkin(settings.characterId, settings.genderVariant), fromPose, toPose, progress, reducedMotion);
-  }
+  drawCharacterFrame(player.canvas, getSkin(settings.characterId), fromPose, toPose, progress, reducedMotion, {
+    armColors: { left: settings.leftArmColor, right: settings.rightArmColor },
+  });
   const fraction = reducedMotion ? 1 : transitionProgress(progress);
   playerPose = {
     leftPosition: interpolatePosition(fromPose.leftPosition, toPose.leftPosition, fraction, 'LH'),
@@ -207,14 +165,9 @@ function renderPlayerPose(fromPose, toPose = fromPose, progress = 1, reducedMoti
 }
 
 function renderChartPose(fromPose, toPose = fromPose, progress = 1, reducedMotion = false) {
-  const useThree = usesThreeDimensionalHero() && chartModelReady;
-  chartView.canvas.hidden = useThree;
-  chartView.modelCanvas.hidden = !useThree;
-  if (useThree) {
-    chartThree.setPose(fromPose, toPose, progress, reducedMotion);
-  } else {
-    drawCharacterFrame(chartView.canvas, getSkin(settings.characterId, settings.genderVariant), fromPose, toPose, progress, reducedMotion);
-  }
+  drawCharacterFrame(chartView.canvas, getSkin(settings.characterId), fromPose, toPose, progress, reducedMotion, {
+    armColors: { left: settings.leftArmColor, right: settings.rightArmColor },
+  });
   const fraction = reducedMotion ? 1 : transitionProgress(progress);
   chartCurrentPose = {
     leftPosition: interpolatePosition(fromPose.leftPosition, toPose.leftPosition, fraction, 'LH'),
@@ -223,14 +176,6 @@ function renderChartPose(fromPose, toPose = fromPose, progress = 1, reducedMotio
 }
 
 function syncCharacterMode() {
-  const useThree = usesThreeDimensionalHero();
-  playerThree.setArmColors(settings.leftArmColor, settings.rightArmColor);
-  chartThree.setArmColors(settings.leftArmColor, settings.rightArmColor);
-  quizThree.setArmColors(settings.leftArmColor, settings.rightArmColor);
-  playerThree.setActive(useThree && playerModelReady && currentView === 'learn');
-  chartThree.setActive(useThree && chartModelReady && currentView === 'chart');
-  quizThree.setActive(useThree && quizModelReady && currentView === 'quiz');
-  quizView.setThreeReady(quizModelReady);
   renderPlayerPose(playerPose, playerPose, 1, true);
   renderChartPose(chartCurrentPose, chartCurrentPose, 1, true);
 }
@@ -541,25 +486,66 @@ function updateSetting(key, value) {
     return;
   }
 
+  if (key === 'resetToDefault') {
+    Object.assign(settings, restoreSettings({}, availableCharacterIds));
+    settings.backgroundId = applyGameBackground(settings.backgroundId);
+    applySelectedNumberColors(
+      settings.selectedNumberBackgroundColor,
+      settings.selectedNumberBorderColor,
+      settings.selectedNumberTextColor,
+    );
+    void applyGameFont(settings.fontId).then((fontId) => {
+      if (fontId !== settings.fontId) {
+        settings.fontId = fontId;
+        settingsPersistent = writeStored('settings', settings);
+        refreshLocalizedInterface();
+      }
+    });
+    setMuted(settings.muted);
+    samples = chooseSamples();
+    settingsPersistent = writeStored('settings', settings);
+    refreshLocalizedInterface();
+    syncCharacterMode();
+    if (sessionState === 'playing' || sessionState === 'paused') stopSession(false);
+    refreshEstimate();
+    if (!settingsPersistent) setStatus(t('storageWarning'));
+    return;
+  }
+
   settings[key] = value;
+  if (key === 'backgroundId') settings.backgroundId = applyGameBackground(value);
+  if ([
+    'selectedNumberBackgroundColor',
+    'selectedNumberBorderColor',
+    'selectedNumberTextColor',
+  ].includes(key)) {
+    applySelectedNumberColors(
+      settings.selectedNumberBackgroundColor,
+      settings.selectedNumberBorderColor,
+      settings.selectedNumberTextColor,
+    );
+  }
+  if (key === 'fontId') {
+    void applyGameFont(value).then((fontId) => {
+      if (fontId !== settings.fontId) {
+        settings.fontId = fontId;
+        settingsPersistent = writeStored('settings', settings);
+        refreshLocalizedInterface();
+      }
+    });
+  }
   if (key === 'characterId') {
-    const variants = getSkins().filter((skin) => skin.role === value);
-    if (!variants.some((skin) => skin.genderVariant === settings.genderVariant)) {
-      settings.genderVariant = variants[0]?.genderVariant ?? 'neutral';
-    }
-    playerThree.setModel(value);
-    chartThree.setModel(value);
-    quizThree.setModel(value);
+    settings.characterId = availableCharacterIds.includes(value) ? value : 'cute-cat-hero';
   }
   if (key === 'language' || key === 'difficulty') samples = chooseSamples();
   if (key === 'muted') setMuted(value);
   settingsPersistent = writeStored('settings', settings);
   refreshLocalizedInterface();
-  if (['characterId', 'genderVariant', 'leftArmColor', 'rightArmColor'].includes(key)) syncCharacterMode();
+  if (['characterId', 'leftArmColor', 'rightArmColor'].includes(key)) syncCharacterMode();
   if (key === 'showCurrentText' && currentFrameIndex >= 0) {
     drawFrame(currentFrameIndex, elapsedNow());
   }
-  const changesTimeline = ['secondsPerSignal', 'repeatCount', 'repeatMode', 'diacritics', 'language', 'difficulty', 'characterId', 'genderVariant'].includes(key);
+  const changesTimeline = ['secondsPerSignal', 'repeatCount', 'repeatMode', 'diacritics', 'language', 'difficulty', 'characterId'].includes(key);
   if (changesTimeline && (sessionState === 'playing' || sessionState === 'paused')) {
     stopSession(false);
   }
@@ -571,16 +557,19 @@ function showView(view) {
   const isQuiz = view === 'quiz';
   const isLearn = view === 'learn';
   const isCourier = view === 'courier';
+  const isCredits = view === 'credits';
   currentView = view;
   if (isQuiz && (sessionState === 'playing' || sessionState === 'paused')) stopSession(false);
   learningPanel.hidden = !isLearn;
   quizView.element.hidden = !isQuiz;
   chartView.element.hidden = view !== 'chart';
   courierView.element.hidden = !isCourier;
+  creditsView.element.hidden = !isCredits;
   learnTab.setAttribute('aria-pressed', String(isLearn));
   quizTab.setAttribute('aria-pressed', String(isQuiz));
   chartTab.setAttribute('aria-pressed', String(view === 'chart'));
   courierTab.setAttribute('aria-pressed', String(isCourier));
+  creditsTab.setAttribute('aria-pressed', String(isCredits));
   courierView.setActive(isCourier);
   if (isQuiz) quizView.activate();
   else quizView.deactivate();
@@ -610,6 +599,7 @@ learnTab.addEventListener('click', () => showView('learn'));
 quizTab.addEventListener('click', () => showView('quiz'));
 chartTab.addEventListener('click', () => showView('chart'));
 courierTab.addEventListener('click', () => showView('courier'));
+creditsTab.addEventListener('click', () => showView('credits'));
 
 const initialPose = { leftPosition: 0, rightPosition: 0 };
 renderPlayerPose(initialPose, initialPose, 1, true);
@@ -619,3 +609,6 @@ refreshEstimate();
 updatePlaybackControls();
 showView('learn');
 if (!settingsPersistent) setStatus(t('storageWarning'));
+}
+
+initializeGame();

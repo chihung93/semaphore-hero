@@ -35,7 +35,7 @@ const courierTextKeys = [
   'courierJump',
 ];
 
-export function createRunnerView(t) {
+export function createRunnerView(t, getFontId = () => 'noto-sans') {
   const section = document.createElement('section');
   section.className = 'courier-view panel';
   section.hidden = true;
@@ -70,6 +70,7 @@ export function createRunnerView(t) {
     frame.contentWindow.postMessage({
       type: 'semaphore-runner-language',
       language: document.documentElement.lang || 'vi',
+      fontId: getFontId(),
       strings,
     }, '*');
     frame.contentWindow.postMessage({ type: 'semaphore-runner-active', active }, '*');

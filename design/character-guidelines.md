@@ -1,16 +1,9 @@
 # Hướng dẫn tạo hình nhân vật
 
-- Tất cả hero là sáng tạo gốc; không dùng nhân vật, tên hoặc biểu trưng DC, Marvel, Disney hay GTA. Có thể dùng artwork game được cấp phép phù hợp khi ghi công và giữ kèm giấy phép.
-- Bối cảnh dùng thành phố neon mưa đêm và mái nhà 2.5D, dựa trên template `Skyline Courier` của OpenGame; giao diện lấy cảm hứng poster game hành động đô thị với tương phản mạnh, màu hổ phách/cyan và khối chữ đậm. Đây là cảm hứng về không khí, không sao chép logo, hình ảnh, nhân vật hay giao diện GTA; nội dung vẫn thân thiện với trẻ em.
-- Hai siêu anh hùng dùng trang phục tự thiết kế, không bắt chước nhân vật có sẵn. Chim Oanh Vũ siêu nhân là chim sẻ nhân hóa; giữ silhouette rõ, hướng nhìn chính diện và hai tay/cờ dễ phân biệt trên nền đô thị.
-- Nhân vật GĐPT dùng áo lam `#8EA7C4`, xanh dương đậm `#1F3A68`, cờ đỏ-trắng; chỉ thêm chi tiết có trong dữ liệu skin.
-- Oanh Vũ nam: sơ mi lam tay ngắn có cầu vai, quần soóc xanh đậm, dây đeo bắt chéo chữ X sau lưng, mũ rộng vành, dép quai hậu. Oanh Vũ nữ: sơ mi cổ lá sen tay ngắn phồng, váy xanh đậm có dây đeo, dép quai hậu.
-- Thiếu nam: sơ mi lam tay ngắn, quần soóc xanh đậm, nón Tứ Ân, vớ lam và giày. Thiếu nữ: trại phục gồm sơ mi lam tay dài, quần dài xanh đậm và dép quai hậu.
-- Huynh trưởng nam theo tạo hình Thiếu nam với vóc dáng lớn hơn và phù hiệu chức vụ đơn giản; huynh trưởng nữ theo trại phục Thiếu nữ với vóc dáng lớn hơn.
-- Huy hiệu hoa sen được khai báo tùy chọn nhưng mặc định tắt trong dữ liệu skin. Không thêm khăn quàng; áo dài lam, quần trắng và nón lá là skin phụ tương lai.
-- Canvas hiện nhân vật nhìn từ phía trước, vì vậy dây đeo của Oanh Vũ nam được vẽ song song ở mặt trước; dữ liệu ghi rõ kiểu chữ X ở mặt lưng.
-- Bảng màu, loại trang phục, giới tính và vai trò được khai báo trong `skins/<id>/skin.json`; không thêm tư thế Semaphore ở đây.
-- Nguồn nhân vật 3D hoạt hình nên ưu tiên giấy phép mở: [KayKit Adventurers](https://kaylousberg.com/game-assets/characters-adventurers) có 5 nhân vật rigged/animated, glTF và CC0; [Kenney Animated Characters](https://kenney.nl/assets/animated-characters-protagonists) có 10 asset 3D animated CC0; [Quaternius Ultimate Animated Character Pack](https://quaternius.com/packs/ultimatedanimatedcharacter.html) có 52 nhân vật animated CC0, tải ở FBX/OBJ/Blend.
-- Các hero 3D KayKit hiện có gồm Mage, Knight, Barbarian, Rogue và Rogue trùm mũ; Rogue cùng các biến thể còn lại được lấy từ kho KayKit chính thức hoặc OpenGame. Kiểm tra `assets/opengame/characters/NOTICE.md` và `LICENSE-KayKit.txt` để biết nguồn/giấy phép; giữ asset cục bộ và xác nhận rig tay tương thích để bản HTML vẫn chạy offline.
-- Nguồn tham khảo 2D: [GameAssetStudio / Spiffy Asset Studio](https://github.com/JaySpiffy/GameAssetStudio) là công cụ tạo sprite mã nguồn mở MIT, không phải gói sprite; giấy phép của model/trọng số tải riêng phải được kiểm tra độc lập. [Kenney Roguelike Characters](https://kenney.nl/assets/roguelike-characters) là pack 2D CC0 hữu ích để tham khảo silhouette/palette nhưng không có cử chỉ Semaphore cụ thể. [OpenGameArt Animated Stick Figure](https://opengameart.org/content/animated-stick-figure-character-2d-free-cc0) là sprite CC0 có các animation hành động, nhưng không có bộ tư thế cờ Semaphore.
-- Nhân vật mặc định dùng hình họa Canvas 2D tự vẽ để bảo toàn ý nghĩa từng cặp góc tay Semaphore; cờ phải có cán, lá cờ đỏ-trắng tách bạch và render trực tiếp theo độ phân giải màn hình. Chỉ thay bằng sprite ngoài nếu có đủ tư thế cờ tương ứng và xác minh giấy phép của đúng gói tải.
+- `Cute Semaphore Cat` là nhân vật duy nhất được phát hành. Hình họa được vẽ bằng Canvas 2D để giữ rõ các góc tay Semaphore.
+- Giữ đúng thứ tự lớp: nền → thân → mặt → tay → bàn tay và cờ. Hai tay và cờ phải nổi bật, không bị che khuất.
+- Tay trái/phải trong cài đặt là bên giải phẫu của nhân vật; nhân vật nhìn về phía người chơi nên tay trái xuất hiện ở phía phải màn hình.
+- Cán cờ, lá cờ đỏ-trắng và bàn tay được vẽ bằng hệ thống tay chung; không thêm tư thế vào dữ liệu skin.
+- Tư thế Semaphore chỉ lấy từ `semaphore-rules.md` và `data/semaphore.js`.
+- Các nhân vật trong `assets/hero_pack/` đã được đánh giá nhưng không dùng: lớp thân chứa sẵn tay, không thể tách sạch mà không vẽ lại hoặc che đoán.
+- Các skin cũ được gỡ bỏ; nếu cài đặt đã lưu chọn một nhân vật không còn tồn tại, sẽ trở về `Cute Semaphore Cat`.

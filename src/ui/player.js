@@ -32,12 +32,7 @@ export function createPlayerView(t) {
   canvas.className = 'character-canvas';
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', t('learningTitle'));
-  const modelCanvas = document.createElement('canvas');
-  modelCanvas.className = 'character-canvas three-canvas';
-  modelCanvas.hidden = true;
-  modelCanvas.setAttribute('role', 'img');
-  modelCanvas.setAttribute('aria-label', t('chartCharacterDescription'));
-  const positionGuide = createPositionGuide(t, [canvas, modelCanvas]);
+  const positionGuide = createPositionGuide(t, [canvas]);
   const currentSignal = document.createElement('p');
   currentSignal.className = 'current-signal';
   currentSignal.setAttribute('aria-live', 'polite');
@@ -91,7 +86,6 @@ export function createPlayerView(t) {
   return {
     element: section,
     canvas,
-    modelCanvas,
     positionGuide,
     phraseInput,
     currentSignal,
@@ -111,7 +105,6 @@ export function createPlayerView(t) {
       phraseLabel.textContent = translator('phraseInputLabel');
       phraseInput.placeholder = translator('phraseInputPlaceholder');
       canvas.setAttribute('aria-label', translator('learningTitle'));
-      modelCanvas.setAttribute('aria-label', translator('chartCharacterDescription'));
       positionGuide.updateLabels(translator);
       progress.setAttribute('aria-label', translator('overallProgress'));
       completedLabel.textContent = translator('currentPhrase');

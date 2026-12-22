@@ -3,15 +3,44 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
 import { createSkylineBridgeScript, embedSkylineCourier } from './opengame-embed.js';
-import { characterModels } from '../src/render/model-catalog.js';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const template = await readFile(resolve(projectRoot, 'index.html'), 'utf8');
-const styles = await readFile(resolve(projectRoot, 'src/styles.css'), 'utf8');
-const modelAssets = Object.fromEntries(await Promise.all(characterModels.map(async ({ assetName }) => [
-  assetName,
-  (await readFile(resolve(projectRoot, `assets/opengame/characters/${assetName}.glb`))).toString('base64'),
+const sourceStyles = await readFile(resolve(projectRoot, 'src/styles.css'), 'utf8');
+const fontAssetPaths = [
+  'assets/fonts/noto-sans/NotoSans-Variable.ttf',
+  'assets/fonts/nunito/Nunito-Variable.ttf',
+  'assets/fonts/vt323/VT323-Regular.ttf',
+  'assets/fonts/patrick-hand/PatrickHand-Regular.ttf',
+  'assets/fonts/baloo-2/Baloo2-Variable.ttf',
+  'assets/fonts/be-vietnam-pro/BeVietnamPro-Regular.ttf',
+  'assets/fonts/be-vietnam-pro/BeVietnamPro-Bold.ttf',
+];
+const fontAssets = Object.fromEntries(await Promise.all(fontAssetPaths.map(async (assetPath) => [
+  assetPath.slice('assets/fonts/'.length),
+  (await readFile(resolve(projectRoot, assetPath))).toString('base64'),
 ])));
+
+function inlineFontUrls(css) {
+  return css.replace(/url\(["']?\.\.\/assets\/fonts\/([^"')]+)["']?\)/g, (match, fontPath) => {
+    const font = fontAssets[fontPath];
+    if (!font) throw new Error(`Missing bundled font asset: ${fontPath}`);
+    return `url("data:font/ttf;base64,${font}")`;
+  });
+}
+
+const styles = inlineFontUrls(sourceStyles);
+const fontFaceStyles = sourceStyles.match(/@font-face\s*\{[^}]*\}/g) ?? [];
+const fontVariableStyles = [...sourceStyles.matchAll(/(:root(?:\[data-font-id="[^"]+"\])?)\s*\{([^}]*)\}/g)]
+  .flatMap(([, selector, declarations]) => {
+    const family = declarations.match(/--game-font-family:\s*([^;]+);/);
+    return family ? [`${selector} { --game-font-family: ${family[1]}; }`] : [];
+  });
+const skylineFontStyles = inlineFontUrls([
+  ...fontFaceStyles,
+  ...fontVariableStyles,
+  'body { font-family: var(--game-font-family) !important; }',
+].join('\n'));
 const cityAsset = (await readFile(resolve(projectRoot, 'assets/opengame/skyline-courier/city.webp'))).toString('base64');
 const openGameNotice = await readFile(resolve(projectRoot, 'assets/opengame/skyline-courier/NOTICE.md'), 'utf8');
 const openGameLicense = await readFile(resolve(projectRoot, 'assets/opengame/skyline-courier/LICENSE-OpenGame.txt'), 'utf8');
@@ -25,7 +54,7 @@ const skylineGame = embedSkylineCourier({
   template: skylineTemplate,
   sdk: skylineSdk,
   assets: skylineAssets,
-  bridge: createSkylineBridgeScript(),
+  bridge: createSkylineBridgeScript(skylineFontStyles),
 });
 
 async function findSkinFiles(directory) {
@@ -53,7 +82,6 @@ const skinGroups = await Promise.all(skinFiles.map(async (path) => JSON.parse(aw
 const skins = skinGroups.flatMap((group) => Array.isArray(group) ? group : [group]);
 skins.sort((left, right) => left.id.localeCompare(right.id));
 const skinScript = `<script>window.__SEMAPHORE_HERO_SKINS__=${JSON.stringify(skins).replace(/</g, '\\u003c')}</script>`;
-const modelScript = `<script>window.__SEMAPHORE_3D_MODELS__=${JSON.stringify(modelAssets)}</script>`;
 const cityScript = `<script>window.__SEMAPHORE_CITY_ART__=${JSON.stringify(cityAsset)}</script>`;
 const skylineScript = `<script>window.__SEMAPHORE_SKYLINE_GAME__=${JSON.stringify(skylineGame).replace(/</g, '\\u003c')}</script>`;
 const licenseScript = `<script type="application/json" id="third-party-licenses">${JSON.stringify({ notice: openGameNotice, license: openGameLicense }).replace(/</g, '\\u003c')}</script>`;
@@ -72,7 +100,6 @@ const script = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const html = template
   .replace(/<link\b[^>]*data-bundle-styles[^>]*>/i, () => `<style>${styles}</style>`)
   .replace('<!-- BUNDLE-SKINS -->', () => skinScript)
-  .replace('<!-- BUNDLE-MODELS -->', () => modelScript)
   .replace('<!-- BUNDLE-CITY -->', () => cityScript)
   .replace('<!-- BUNDLE-SKYLINE -->', () => skylineScript)
   .replace('<!-- BUNDLE-LICENSES -->', () => licenseScript)
@@ -82,7 +109,6 @@ const remainingPlaceholders = [
   'data-bundle-styles',
   'data-bundle-entry',
   '<!-- BUNDLE-SKINS -->',
-  '<!-- BUNDLE-MODELS -->',
   '<!-- BUNDLE-CITY -->',
   '<!-- BUNDLE-SKYLINE -->',
   '<!-- BUNDLE-LICENSES -->',

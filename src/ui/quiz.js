@@ -29,12 +29,7 @@ export function createQuizView({ t, getSettings, getPhrases }) {
   canvas.className = 'character-canvas';
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', t('quizTitle'));
-  const modelCanvas = document.createElement('canvas');
-  modelCanvas.className = 'character-canvas three-canvas';
-  modelCanvas.hidden = true;
-  modelCanvas.setAttribute('role', 'img');
-  modelCanvas.setAttribute('aria-label', t('chartCharacterDescription'));
-  stage.append(canvas, modelCanvas);
+  stage.append(canvas);
 
   const progress = makeElement('p', 'quiz-progress');
   const status = makeElement('p', 'status-message');
@@ -91,8 +86,6 @@ export function createQuizView({ t, getSettings, getPhrases }) {
   let animationFrame = 0;
   let playing = false;
   let active = false;
-  let threeRenderer = null;
-  let threeReady = false;
 
   function settings() {
     return getSettings();
@@ -104,22 +97,6 @@ export function createQuizView({ t, getSettings, getPhrases }) {
       : { leftPosition: 0, rightPosition: 0 };
   }
 
-  function selectedCharacterId() {
-    return roundSettings?.characterId ?? settings().characterId;
-  }
-
-  function shouldUseThreeHero() {
-    return threeReady && (selectedCharacterId() === 'mage-3d' || selectedCharacterId() === 'knight-3d');
-  }
-
-  function syncHeroCanvas() {
-    const useThree = shouldUseThreeHero();
-    canvas.hidden = useThree;
-    modelCanvas.hidden = !useThree;
-    if (useThree) threeRenderer?.setModel(selectedCharacterId());
-    if (currentFrameIndex >= 0) renderFrame(currentFrameIndex, performance.now() - signalStartMs);
-  }
-
   function renderFrame(index, elapsed) {
     const frame = frames[index];
     if (!frame) return;
@@ -127,16 +104,10 @@ export function createQuizView({ t, getSettings, getPhrases }) {
     const to = poseAt(frame);
     const fraction = Math.max(0, Math.min(1, (elapsed - frame.startMs) / frame.durationMs));
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    if (shouldUseThreeHero() && threeRenderer) {
-      canvas.hidden = true;
-      modelCanvas.hidden = false;
-      threeRenderer.setPose(from, to, fraction, reduced);
-    } else {
-      canvas.hidden = false;
-      modelCanvas.hidden = true;
-      drawCharacterFrame(canvas, getSkin(selectedCharacterId(),
-        roundSettings?.genderVariant ?? settings().genderVariant), from, to, fraction, reduced);
-    }
+    drawCharacterFrame(canvas, getSkin(roundSettings?.characterId ?? settings().characterId),
+      from, to, fraction, reduced, {
+        armColors: { left: settings().leftArmColor, right: settings().rightArmColor },
+      });
     progress.textContent = t('quizProgress', { current: roundAnswers.length + 1, total: roundPhrases.length });
   }
 
@@ -351,7 +322,6 @@ export function createQuizView({ t, getSettings, getPhrases }) {
   function updateLabels(translator) {
     heading.textContent = translator('quizTitle');
     canvas.setAttribute('aria-label', translator('quizTitle'));
-    modelCanvas.setAttribute('aria-label', translator('chartCharacterDescription'));
     start.textContent = translator('quizStart');
     answerLabel.textContent = translator('answerLabel');
     answerInput.placeholder = translator('answerPlaceholder');
@@ -386,15 +356,6 @@ export function createQuizView({ t, getSettings, getPhrases }) {
     element: section,
     activate,
     deactivate,
-    modelCanvas,
-    setThreeRenderer(renderer) {
-      threeRenderer = renderer;
-      syncHeroCanvas();
-    },
-    setThreeReady(ready) {
-      threeReady = Boolean(ready);
-      syncHeroCanvas();
-    },
     updateLabels,
   };
 }

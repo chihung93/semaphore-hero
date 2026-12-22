@@ -1,3 +1,0 @@
-# KayKit character models
-
-`Mage.glb` and `Knight.glb` are KayKit: Adventurers Character Pack models by Kay Lousberg, bundled by [OpenGame](https://github.com/nexu-io/opengame/tree/main/templates/game-kits/characters). `Barbarian.glb`, `Rogue.glb` and `Rogue_Hooded.glb` come from the official [KayKit Adventurers repository](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/main/addons/kaykit_character_pack_adventures/Characters/gltf). The models are distributed under CC0 1.0; see `LICENSE-KayKit.txt`. Their source files are embedded into the generated standalone HTML so the game needs no network access at runtime.

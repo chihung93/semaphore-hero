@@ -1,10 +1,87 @@
+@font-face {
+  font-family: "Noto Sans";
+  src: url("../assets/fonts/noto-sans/NotoSans-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("../assets/fonts/nunito/Nunito-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "VT323";
+  src: url("../assets/fonts/vt323/VT323-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("../assets/fonts/patrick-hand/PatrickHand-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Baloo 2";
+  src: url("../assets/fonts/baloo-2/Baloo2-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../assets/fonts/be-vietnam-pro/BeVietnamPro-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../assets/fonts/be-vietnam-pro/BeVietnamPro-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
+  --game-font-family: "Noto Sans", sans-serif;
   color-scheme: dark;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--game-font-family);
   color: #fff1c8;
   background: #0b0a15;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+:root[data-font-id="nunito"] {
+  --game-font-family: "Nunito", sans-serif;
+}
+
+:root[data-font-id="vt323"] {
+  --game-font-family: "VT323", monospace;
+}
+
+:root[data-font-id="patrick-hand"] {
+  --game-font-family: "Patrick Hand", sans-serif;
+}
+
+:root[data-font-id="baloo-2"] {
+  --game-font-family: "Baloo 2", sans-serif;
+}
+
+:root[data-font-id="be-vietnam-pro"] {
+  --game-font-family: "Be Vietnam Pro", sans-serif;
 }
 
 * {
@@ -373,6 +450,184 @@ button:disabled {
   align-items: end;
 }
 
+.color-setting-field {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60px 78px;
+  align-items: center;
+  gap: 8px;
+  color: #425b7f;
+  font-weight: 700;
+}
+
+.settings-grid .color-setting-field input[type="color"] {
+  width: 60px;
+  min-width: 60px;
+  height: 42px;
+  min-height: 42px;
+}
+
+.settings-grid .color-setting-default {
+  min-width: 78px;
+  min-height: 42px;
+  padding: 6px;
+  white-space: nowrap;
+}
+
+.font-picker-setting {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #c9d8ee;
+  border-radius: 12px;
+}
+
+.font-picker-setting legend {
+  padding-inline: 5px;
+  color: #425b7f;
+  font-weight: 800;
+}
+
+.font-picker-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  gap: 8px;
+}
+
+.settings-grid .font-picker-option {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-preview-family, var(--game-font-family));
+}
+
+.font-picker-option[data-font-id="noto-sans"] {
+  --font-preview-family: "Noto Sans", sans-serif;
+}
+
+.font-picker-option[data-font-id="nunito"] {
+  --font-preview-family: "Nunito", sans-serif;
+}
+
+.font-picker-option[data-font-id="vt323"] {
+  --font-preview-family: "VT323", monospace;
+}
+
+.font-picker-option[data-font-id="patrick-hand"] {
+  --font-preview-family: "Patrick Hand", sans-serif;
+}
+
+.font-picker-option[data-font-id="baloo-2"] {
+  --font-preview-family: "Baloo 2", sans-serif;
+}
+
+.font-picker-option[data-font-id="be-vietnam-pro"] {
+  --font-preview-family: "Be Vietnam Pro", sans-serif;
+}
+
+.settings-grid .font-vietnamese-sample {
+  margin: 10px 0 0;
+  color: #526888;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.settings-grid .font-picker-option[aria-pressed="true"] {
+  outline: 3px solid #ffc857;
+  outline-offset: 2px;
+}
+
+.background-picker-setting {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #c9d8ee;
+  border-radius: 12px;
+}
+
+.background-picker-setting legend {
+  padding-inline: 5px;
+  color: #425b7f;
+  font-weight: 800;
+}
+
+.background-picker-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+  gap: 8px;
+}
+
+.settings-grid .background-picker-option {
+  display: grid;
+  min-width: 0;
+  min-height: 80px;
+  grid-template-rows: 52px auto;
+  gap: 5px;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid #74869c;
+  border-radius: 6px;
+  color: #fff1c8;
+  background: #15232d;
+  text-align: center;
+}
+
+.background-thumbnail {
+  display: block;
+  min-width: 0;
+  border-radius: 3px;
+  background-position: center;
+  background-size: cover;
+}
+
+.background-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+}
+
+.settings-grid .background-picker-option[aria-pressed="true"] {
+  outline: 3px solid #ffc857;
+  outline-offset: 2px;
+}
+
+.settings-grid .reset-settings-button {
+  grid-column: 1 / -1;
+}
+
+.credits-view {
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.credits-view[hidden] {
+  display: none;
+}
+
+.credits-view h2,
+.credits-view h3,
+.credits-view p {
+  margin: 0;
+}
+
+.credits-art-source {
+  white-space: pre-line;
+}
+
+.credits-font-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.credits-view a {
+  color: #155e9a;
+  text-underline-offset: 2px;
+}
+
 .settings-grid input[type="number"],
 .settings-grid select {
   width: 100%;
@@ -429,10 +684,10 @@ button:disabled {
   position: relative;
   width: min(100%, 420px);
   aspect-ratio: 1;
-  border: 2px solid #81799d;
+  border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, #30254f 0 3px, transparent 4px),
-    repeating-conic-gradient(from 22.5deg, transparent 0deg 44deg, #393052 44deg 45deg);
+  background: transparent;
+  box-shadow: none;
 }
 
 .position-dial .character-canvas {
@@ -471,21 +726,6 @@ button:disabled {
 .position-dial-marker[data-position="5"] { top: 17%; left: 83%; }
 .position-dial-marker[data-position="6"] { top: 50%; left: 90%; }
 .position-dial-marker[data-position="7"] { top: 83%; left: 83%; }
-
-.position-dial-marker[data-left-active="true"] {
-  border-color: #ff5964;
-  box-shadow: 0 0 0 2px #ff5964;
-}
-
-.position-dial-marker[data-right-active="true"] {
-  outline: 2px solid #70d7ff;
-  outline-offset: 3px;
-}
-
-.position-dial-marker[data-left-active="true"][data-right-active="true"] {
-  color: #100e20;
-  background: #ffc857;
-}
 
 .position-guide-legend {
   display: flex;
@@ -533,7 +773,7 @@ button:disabled {
 /* Shared presentation defaults; the urban night-city theme below overrides these values. */
 :root {
   color-scheme: light;
-  font-family: "Avenir Next", Avenir, "Trebuchet MS", system-ui, sans-serif;
+  font-family: var(--game-font-family);
   color: #233554;
   background: #e8f1ff;
 }
@@ -746,23 +986,15 @@ body {
 #app .position-dial {
   width: min(100%, 420px);
   max-width: 100%;
-  overflow: hidden;
-  border: 4px solid #fff;
-  background:
-    radial-gradient(circle at 50% 45%, rgb(255 255 255 / 88%) 0 6%, transparent 6.5%),
-    repeating-conic-gradient(from 22.5deg, transparent 0deg 44deg, rgb(111 148 196 / 22%) 44deg 45deg),
-    radial-gradient(circle at 50% 36%, #effcff 0 24%, #bfe9f3 60%, #9ed5e4 100%);
-  box-shadow: inset 0 0 0 7px rgb(255 255 255 / 32%), 0 8px 0 #b6d2e6, 0 14px 24px rgb(57 94 143 / 16%);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 #app .position-dial .character-canvas {
   width: 62%;
   height: 62%;
   max-width: none;
-  image-rendering: auto;
-}
-
-#app .position-dial .three-canvas {
   image-rendering: auto;
 }
 
@@ -776,24 +1008,6 @@ body {
   background: transparent;
   box-shadow: none;
   font-size: 0.72rem;
-}
-
-#app .position-dial-marker[data-left-active="true"] {
-  border-color: #fff;
-  color: #fff;
-  background: #f16a67;
-  box-shadow: 0 0 0 3px rgb(241 106 103 / 32%), 0 3px 0 #c84952;
-}
-
-#app .position-dial-marker[data-right-active="true"] {
-  outline: 3px solid #fff;
-  outline-offset: 2px;
-  background-color: #5daee8;
-}
-
-#app .position-dial-marker[data-left-active="true"][data-right-active="true"] {
-  color: #5c4316;
-  background: #ffd05f;
 }
 
 #app .position-guide-legend {
@@ -943,7 +1157,7 @@ body {
 /* Urban night-city theme adapted from OpenGame's Skyline Courier art direction. */
 :root {
   color-scheme: dark;
-  font-family: "Avenir Next", Avenir, Arial, sans-serif;
+  font-family: var(--game-font-family);
   color: #f3efe3;
   background: #0a1119;
   --city-ink: #0a1119;
@@ -975,8 +1189,8 @@ body::before {
   z-index: 0;
   inset: 0;
   background-image:
-    linear-gradient(180deg, rgb(5 10 16 / 60%) 0%, rgb(7 13 19 / 84%) 72%, #0a1119 100%),
-    var(--city-art, linear-gradient(145deg, #132532, #283c48));
+    var(--background-shade, linear-gradient(180deg, rgb(5 10 16 / 60%) 0%, rgb(7 13 19 / 84%) 72%, #0a1119 100%)),
+    var(--background-art, var(--city-art, linear-gradient(145deg, #132532, #283c48)));
   background-position: center top;
   background-size: cover;
   content: "";
@@ -1016,7 +1230,6 @@ body::before {
 
 #app .app-title {
   color: #ffe0a2;
-  font-family: Impact, "Arial Narrow", "Avenir Next", sans-serif;
   font-size: clamp(1.7rem, 8vw, 2.3rem);
   font-weight: 900;
   letter-spacing: 0.035em;
@@ -1106,7 +1319,6 @@ body::before {
 #app .panel h2 {
   margin: 0 0 12px;
   color: #ffcf77;
-  font-family: Impact, "Arial Narrow", "Avenir Next", sans-serif;
   font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: 0.025em;
@@ -1167,7 +1379,7 @@ body::before {
   overflow: hidden;
   border: 1px solid rgb(113 145 156 / 46%);
   border-radius: 7px;
-  background: linear-gradient(150deg, rgb(9 17 24 / 88%), rgb(19 34 43 / 94%));
+  background: var(--background-stage-shade, linear-gradient(150deg, rgb(9 17 24 / 88%), rgb(19 34 43 / 94%)));
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
 }
 
@@ -1199,15 +1411,9 @@ body::before {
 #app .position-dial {
   width: min(100%, 420px);
   max-width: 100%;
-  overflow: hidden;
-  border: 3px solid #637984;
-  background:
-    linear-gradient(180deg, rgb(7 13 19 / 20%) 0%, rgb(7 13 19 / 68%) 100%),
-    var(--city-art, linear-gradient(145deg, #142936, #334956)),
-    repeating-conic-gradient(from 22.5deg, transparent 0deg 44deg, rgb(157 196 199 / 25%) 44deg 45deg);
-  background-position: center, center, center;
-  background-size: cover, cover, auto;
-  box-shadow: inset 0 0 0 5px rgb(5 12 17 / 62%), 0 8px 0 #10191e, 0 14px 28px rgb(0 0 0 / 32%);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 #app .position-dial .character-canvas {
@@ -1229,27 +1435,6 @@ body::before {
   font-size: 0.74rem;
   font-weight: 850;
   text-shadow: 0 1px 2px #000;
-}
-
-#app .position-dial-marker[data-left-active="true"] {
-  border-color: #ff7477;
-  color: #fff;
-  background: #c83e49;
-  box-shadow: 0 0 0 2px rgb(244 90 94 / 40%), 0 2px 0 #70252b;
-}
-
-#app .position-dial-marker[data-right-active="true"] {
-  outline: 2px solid #a1f4f4;
-  outline-offset: 2px;
-  color: #07171b;
-  background: #62dce8;
-  text-shadow: none;
-}
-
-#app .position-dial-marker[data-left-active="true"][data-right-active="true"] {
-  outline: 2px solid #fff3c8;
-  color: #171b1c;
-  background: var(--city-amber);
 }
 
 #app .position-guide-legend {
@@ -1480,4 +1665,14 @@ body::before {
   border: 0;
   background: transparent;
   box-shadow: none;
+}
+
+#app .position-dial-marker[data-left-active="true"],
+#app .position-dial-marker[data-right-active="true"] {
+  color: var(--selected-number-text-color, #171b1c);
+  background: var(--selected-number-background-color, #ffd05f);
+  outline: 2px solid var(--selected-number-border-color, #a1f4f4);
+  outline-offset: 2px;
+  box-shadow: none;
+  text-shadow: none;
 }

@@ -1,5 +1,30 @@
 import { semaphorePositionClockTimes } from '../../data/semaphore.js';
 
+export const defaultSelectedNumberColors = Object.freeze({
+  background: '#ffd05f',
+  border: '#a1f4f4',
+  text: '#171b1c',
+});
+
+function restoreColor(color, fallback) {
+  return typeof color === 'string' && /^#[\da-f]{6}$/iu.test(color)
+    ? color.toLowerCase()
+    : fallback;
+}
+
+export function applySelectedNumberColors(backgroundColor, borderColor, textColor, root = document.documentElement) {
+  const selectedColors = {
+    background: restoreColor(backgroundColor, defaultSelectedNumberColors.background),
+    border: restoreColor(borderColor, defaultSelectedNumberColors.border),
+    text: restoreColor(textColor, defaultSelectedNumberColors.text),
+  };
+
+  root.style.setProperty('--selected-number-background-color', selectedColors.background);
+  root.style.setProperty('--selected-number-border-color', selectedColors.border);
+  root.style.setProperty('--selected-number-text-color', selectedColors.text);
+  return selectedColors;
+}
+
 export function createPositionGuide(t, canvases) {
   const cityArt = globalThis.__SEMAPHORE_CITY_ART__
     ? `url("data:image/webp;base64,${globalThis.__SEMAPHORE_CITY_ART__}")`

@@ -2,7 +2,6 @@
   "id": "cute-cat-hero",
   "role": "cute-cat-hero",
   "nameKey": "heroCat",
-  "genderVariant": "neutral",
   "species": "cat",
   "palette": {
     "skin": "#ffe2b8",
