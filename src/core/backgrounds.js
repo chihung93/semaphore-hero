@@ -48,6 +48,62 @@ export const gameBackgrounds = Object.freeze([
     shade: 'linear-gradient(180deg, rgb(5 10 16 / 18%), rgb(7 13 19 / 58%))',
     stageShade: 'linear-gradient(150deg, rgb(9 17 24 / 48%), rgb(19 34 43 / 62%))',
   },
+  ...[4, 4, 4, 4, 5, 6, 4, 6].map((layerCount, index) => {
+    const number = index + 1;
+    const id = `cloud-sky-${number}`;
+    const imagePaths = Array.from({ length: layerCount }, (_, layerIndex) => (
+      `assets/background/free-sky-with-clouds-background-pixel-art-set/Clouds/Clouds ${number}/${layerIndex + 1}.png`
+    ));
+
+    return {
+      id,
+      nameKey: `backgroundCloudSky${number}`,
+      imagePaths,
+      thumbnailPaths: imagePaths.map((_, layerIndex) => (
+        `assets/background/thumbnails/${id}-layer-${layerIndex + 1}.png`
+      )),
+      pixelArt: true,
+      art: 'linear-gradient(145deg, #132532, #283c48)',
+      shade: 'linear-gradient(180deg, rgb(5 10 16 / 30%), rgb(7 13 19 / 58%))',
+      stageShade: 'linear-gradient(150deg, rgb(9 17 24 / 70%), rgb(19 34 43 / 82%))',
+    };
+  }),
+  ...Array.from({ length: 5 }, (_, setIndex) => Array.from({ length: 4 }, (_, sceneIndex) => {
+    const set = setIndex + 1;
+    const scene = sceneIndex + 1;
+    const id = `new-sky-set-${set}-scene-${scene}`;
+
+    return {
+      id,
+      nameKey: `backgroundNewSkySet${set}Scene${scene}`,
+      imagePaths: [`assets/background/New free backgrounds part${set}/background ${scene}/orig_big.png`],
+      thumbnailPaths: [`assets/background/thumbnails/${id}.png`],
+      pixelArt: true,
+      art: 'linear-gradient(145deg, #132532, #283c48)',
+      shade: 'linear-gradient(180deg, rgb(5 10 16 / 30%), rgb(7 13 19 / 58%))',
+      stageShade: 'linear-gradient(150deg, rgb(9 17 24 / 70%), rgb(19 34 43 / 82%))',
+    };
+  })).flat(),
+  {
+    id: 'graveyard-night',
+    nameKey: 'backgroundGraveyardNight',
+    imagePaths: [
+      'assets/background/Final/Background_0.png',
+      'assets/background/Final/Background_1.png',
+      'assets/background/Final/Grass_background_1.png',
+      'assets/background/Final/Grass_background_2.png',
+    ],
+    thumbnailPaths: [
+      'assets/background/thumbnails/graveyard-night-layer-1.png',
+      'assets/background/thumbnails/graveyard-night-layer-2.png',
+      'assets/background/thumbnails/graveyard-night-layer-3.png',
+      'assets/background/thumbnails/graveyard-night-layer-4.png',
+    ],
+    pixelArt: true,
+    art: 'linear-gradient(145deg, #132532, #283c48)',
+    shade: 'linear-gradient(180deg, rgb(5 8 15 / 22%), rgb(7 13 19 / 38%))',
+    stageShade: 'linear-gradient(150deg, rgb(9 17 24 / 70%), rgb(19 34 43 / 82%))',
+  },
 ]);
 
 export const defaultBackgroundId = 'current';

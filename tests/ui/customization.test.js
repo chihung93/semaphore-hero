@@ -47,3 +47,41 @@ test('customization exposes separate background, border, and text color pickers'
   }
   assert.doesNotMatch(settings, /selectedNumberColor/);
 });
+
+test('shared buttons fit Vietnamese diacritics without fixed widths or clipped labels', () => {
+  const sharedButton = styles.match(/(?:^|\n)button\s*\{([^}]*)\}/u)?.[1];
+  const gameButton = styles.match(/#app button\s*\{([^}]*)\}/u)?.[1];
+  const defaultButton = styles.match(/\.color-setting-default\s*\{([^}]*)\}/u)?.[1];
+
+  assert.ok(sharedButton);
+  assert.ok(gameButton);
+  assert.ok(defaultButton);
+  for (const declarations of [sharedButton, gameButton]) {
+    assert.match(declarations, /min-width:\s*44px/u);
+    assert.match(declarations, /padding[^:]*:\s*[^;]*\d+px/u);
+    assert.match(declarations, /line-height:\s*1\.[45]/u);
+    assert.match(declarations, /white-space:\s*nowrap/u);
+    assert.doesNotMatch(declarations, /(?:^|\n)\s*width:\s*\d+px/u);
+  }
+  assert.doesNotMatch(defaultButton, /(?:^|\n)\s*width:\s*\d+px|(?:^|\n)\s*min-width:\s*78px/u);
+});
+
+test('color setting controls stay intact below their wrapping labels on narrow screens', () => {
+  const colorRow = styles.match(/\.color-setting-field\s*\{([^}]*)\}/u)?.[1];
+  const narrowStyles = styles.match(/@media\s*\(max-width:\s*480px\)\s*\{([\s\S]*?)\n\}/u)?.[1];
+
+  assert.ok(colorRow);
+  assert.match(colorRow, /minmax\(0,\s*1fr\)/u);
+  assert.match(colorRow, /max-content/u);
+  assert.ok(narrowStyles);
+  assert.match(narrowStyles, /\.color-setting-field/u);
+  assert.match(narrowStyles, /grid-template-columns:\s*60px\s+max-content/u);
+  assert.match(narrowStyles, /grid-column:\s*1\s*\/\s*-1/u);
+  assert.match(styles, /\.settings-panel\s*\{[^}]*min-width:\s*0/u);
+});
+
+test('shared title and range-control line boxes do not clip or extend beyond their rows', () => {
+  assert.match(styles, /#app \.app-title\s*\{[^}]*line-height:\s*1\.65/u);
+  assert.match(styles, /#app \.settings-grid input\[type="range"\]\s*\{[^}]*max-width:\s*100%[^}]*margin-inline:\s*0/u);
+  assert.match(styles, /#app \.chart-cell\s*\{[^}]*overflow-wrap:\s*anywhere[^}]*white-space:\s*normal/u);
+});

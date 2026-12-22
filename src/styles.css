@@ -105,8 +105,12 @@ textarea {
 }
 
 button {
+  width: auto;
   min-width: 44px;
   min-height: 44px;
+  padding: 8px 12px;
+  line-height: 1.5;
+  white-space: nowrap;
 }
 
 #app {
@@ -247,18 +251,27 @@ select:focus-visible {
 }
 
 .playback-controls {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
+.playback-controls > button {
+  flex: 1 1 max-content;
+}
+
 button {
-  padding: 8px 10px;
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
   border: 2px solid #ffc857;
   border-radius: 2px;
   color: #fff1c8;
   background: #25203b;
   font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -453,11 +466,18 @@ button:disabled {
 .color-setting-field {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 60px 78px;
+  grid-template-columns: minmax(0, 1fr) 60px max-content;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   color: #425b7f;
   font-weight: 700;
+}
+
+.color-setting-field > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
 .settings-grid .color-setting-field input[type="color"] {
@@ -468,9 +488,11 @@ button:disabled {
 }
 
 .settings-grid .color-setting-default {
-  min-width: 78px;
+  width: auto;
+  min-width: 44px;
   min-height: 42px;
-  padding: 6px;
+  padding: 8px 12px;
+  line-height: 1.5;
   white-space: nowrap;
 }
 
@@ -560,6 +582,7 @@ button:disabled {
 
 .settings-grid .background-picker-option {
   display: grid;
+  width: auto;
   min-width: 0;
   min-height: 80px;
   grid-template-rows: 52px auto;
@@ -571,6 +594,7 @@ button:disabled {
   color: #fff1c8;
   background: #15232d;
   text-align: center;
+  white-space: normal;
 }
 
 .background-thumbnail {
@@ -579,12 +603,13 @@ button:disabled {
   border-radius: 3px;
   background-position: center;
   background-size: cover;
+  image-rendering: pixelated;
 }
 
 .background-name {
   min-width: 0;
   overflow-wrap: anywhere;
-  line-height: 1.15;
+  line-height: 1.45;
 }
 
 .settings-grid .background-picker-option[aria-pressed="true"] {
@@ -854,6 +879,8 @@ body {
 }
 
 #app button {
+  width: auto;
+  min-width: 44px;
   min-height: 46px;
   padding: 9px 12px;
   border: 2px solid #d2def0;
@@ -862,6 +889,8 @@ body {
   background: linear-gradient(#fff, #f2f7ff);
   box-shadow: 0 4px 0 #c1d0e6, 0 7px 12px rgb(75 105 151 / 10%);
   font-weight: 850;
+  line-height: 1.5;
+  white-space: nowrap;
   transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
 }
 
@@ -1158,6 +1187,7 @@ body {
 :root {
   color-scheme: dark;
   font-family: var(--game-font-family);
+  line-height: 1.45;
   color: #f3efe3;
   background: #0a1119;
   --city-ink: #0a1119;
@@ -1191,9 +1221,11 @@ body::before {
   background-image:
     var(--background-shade, linear-gradient(180deg, rgb(5 10 16 / 60%) 0%, rgb(7 13 19 / 84%) 72%, #0a1119 100%)),
     var(--background-art, var(--city-art, linear-gradient(145deg, #132532, #283c48)));
-  background-position: center top;
+  background-position: center center;
+  background-repeat: no-repeat;
   background-size: cover;
   content: "";
+  image-rendering: var(--background-image-rendering, auto);
   opacity: 0.84;
   pointer-events: none;
 }
@@ -1269,6 +1301,7 @@ body::before {
 }
 
 #app button {
+  width: auto;
   min-width: 44px;
   min-height: 46px;
   padding: 9px 11px;
@@ -1278,6 +1311,8 @@ body::before {
   background: linear-gradient(180deg, #263943, #172630);
   box-shadow: 0 3px 0 #071017, 0 7px 14px rgb(0 0 0 / 22%);
   font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
   transition: filter 120ms ease, transform 120ms ease, box-shadow 120ms ease;
 }
 
@@ -1322,6 +1357,7 @@ body::before {
   font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: 0.025em;
+  line-height: 1.45;
   text-transform: uppercase;
 }
 
@@ -1521,6 +1557,8 @@ body::before {
 
 #app .settings-grid input[type="range"] {
   width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
   min-height: 44px;
   accent-color: var(--city-amber);
 }
@@ -1553,6 +1591,9 @@ body::before {
   padding: 4px;
   border-radius: 4px;
   font-size: 0.88rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 #app .chart-cell[aria-pressed="true"] {
@@ -1675,4 +1716,68 @@ body::before {
   outline-offset: 2px;
   box-shadow: none;
   text-shadow: none;
+}
+
+#app .settings-grid > *,
+#app .color-setting-field > * {
+  min-width: 0;
+}
+
+#app .settings-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#app .app-title {
+  line-height: 1.65;
+}
+
+#app .settings-grid .background-picker-option,
+#app .settings-grid .font-picker-option {
+  line-height: 1.5;
+  white-space: normal;
+}
+
+@media (max-width: 480px) {
+  #app .color-setting-field {
+    grid-template-columns: 60px max-content;
+    justify-content: start;
+  }
+
+  #app .color-setting-field > span {
+    grid-column: 1 / -1;
+  }
+
+  #app .color-setting-field input[type="color"] {
+    grid-column: 1;
+  }
+
+  #app .color-setting-default {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  #app .view-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #app .chart-grid {
+    grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+  }
+
+  #app .chart-cell {
+    min-width: 50px;
+    padding-inline: 3px;
+    white-space: normal;
+  }
+
+  #app .quiz-answer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+
+  #app .quiz-answer input {
+    min-width: 0;
+    width: 100%;
+  }
 }

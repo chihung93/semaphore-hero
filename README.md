@@ -10,23 +10,23 @@
 
 ## English
 
-Semaphore Hero is a web game that helps children and members of the Vietnamese Buddhist Youth Association learn and practice reading Semaphore. It runs in a browser, is designed to work offline, and can be packaged as a single standalone HTML file.
+Semaphore Hero is a web game that helps children and members of the Vietnamese Buddhist Youth Association learn and practice reading Semaphore. The game code is bundled into an HTML file; full-size background images are kept alongside it and loaded only when selected, so the built game can run offline.
 
 ### Web and mobile support
 
-Play in a modern desktop, tablet, or mobile browser. The responsive layout and touch-sized controls work on small screens; no native iOS/Android app or installation is required. You can also build a standalone HTML file to play locally.
+Play in a modern desktop, tablet, or mobile browser. The responsive layout and touch-sized controls work on small screens; no native iOS/Android app or installation is required. For local play, keep the generated `dist/assets/background/` folder beside the HTML file.
 
 ### Architecture
 
-![Semaphore Hero architecture: sources are inlined into one HTML file, deployed to GitHub Pages or opened offline, then run by main.js in the browser](docs/architecture.svg)
+![Semaphore Hero architecture: game code is bundled into HTML while full-size background images remain separate and load on demand; the bundle and assets can be deployed to GitHub Pages or opened offline](docs/architecture.svg)
 
 ### Run and test
 
 - Node.js 20 or later is required.
 - Install dependencies: `npm ci`.
 - Run tests: `npm test`.
-- Build the standalone HTML file: `npm run build:single`; the output is `dist/semaphore-hero.html`.
-- Run `./run-game.sh` to build and open the game, or open `dist/semaphore-hero.html` directly to play offline.
+- Build the game bundle: `npm run build:single`; the HTML is `dist/semaphore-hero.html` and background assets are copied to `dist/assets/background/`.
+- Run `./run-game.sh` to build and open the game, or open the HTML directly while keeping `dist/assets/background/` beside it.
 
 ### Spec-Driven Development
 
@@ -46,7 +46,7 @@ JetBrains Junie is used as a coding assistant to help analyze requirements, prep
 
 ### Deployment
 
-The `.github/workflows/deploy-pages.yml` workflow builds the standalone HTML file and deploys it to GitHub Pages from the default branch. After enabling Pages for the repository and setting the source to **GitHub Actions**, each push to the default branch triggers a deployment. The intended repository is [chihung93/semaphore-hero](https://github.com/chihung93/semaphore-hero).
+The `.github/workflows/deploy-pages.yml` workflow builds the HTML bundle, copies its background assets, and deploys both to GitHub Pages from the default branch. After enabling Pages for the repository and setting the source to **GitHub Actions**, each push to the default branch triggers a deployment. The intended repository is [chihung93/semaphore-hero](https://github.com/chihung93/semaphore-hero).
 
 ### Security
 
@@ -54,23 +54,23 @@ The application has no backend, user accounts, or API keys. See [SECURITY.md](SE
 
 ## Tiếng Việt
 
-Semaphore Hero là trò chơi web giúp trẻ em và đoàn sinh Gia Đình Phật Tử Việt Nam học, luyện đọc Semaphore. Ứng dụng chạy trên trình duyệt, ưu tiên hoạt động ngoại tuyến và có thể đóng gói thành một tệp HTML độc lập.
+Semaphore Hero là trò chơi web giúp trẻ em và đoàn sinh Gia Đình Phật Tử Việt Nam học, luyện đọc Semaphore. Mã trò chơi được đóng gói trong tệp HTML; các ảnh nền đầy đủ được đặt riêng bên cạnh và chỉ tải khi được chọn, nên bản build vẫn chơi ngoại tuyến.
 
 ### Hỗ trợ web và di động
 
-Chơi bằng trình duyệt hiện đại trên máy tính, máy tính bảng hoặc điện thoại. Giao diện co giãn theo màn hình và các nút phù hợp thao tác cảm ứng; không cần cài ứng dụng iOS/Android. Có thể build một tệp HTML độc lập để chơi cục bộ.
+Chơi bằng trình duyệt hiện đại trên máy tính, máy tính bảng hoặc điện thoại. Giao diện co giãn theo màn hình và các nút phù hợp thao tác cảm ứng; không cần cài ứng dụng iOS/Android. Khi chơi cục bộ, giữ thư mục `dist/assets/background/` bên cạnh tệp HTML.
 
 ### Kiến trúc
 
-![Kiến trúc Semaphore Hero: mã nguồn và tài nguyên được đóng gói thành một tệp HTML, đưa lên GitHub Pages hoặc mở ngoại tuyến, rồi main.js điều khiển trong trình duyệt](docs/architecture.svg)
+![Kiến trúc Semaphore Hero: mã trò chơi được đóng gói trong HTML, ảnh nền đầy đủ để riêng và chỉ tải khi chọn; cả hai được deploy lên GitHub Pages hoặc mở ngoại tuyến](docs/architecture.svg)
 
 ### Chạy và kiểm thử
 
 - Cần Node.js 20 trở lên.
 - Cài đặt phụ thuộc: `npm ci`.
 - Chạy kiểm thử: `npm test`.
-- Tạo tệp HTML độc lập: `npm run build:single`; tệp đầu ra là `dist/semaphore-hero.html`.
-- Chạy `./run-game.sh` để build và mở game, hoặc mở trực tiếp `dist/semaphore-hero.html` để chơi ngoại tuyến.
+- Tạo game bundle: `npm run build:single`; HTML là `dist/semaphore-hero.html`, ảnh nền được chép vào `dist/assets/background/`.
+- Chạy `./run-game.sh` để build và mở game, hoặc mở HTML trực tiếp và giữ `dist/assets/background/` bên cạnh.
 
 ### Quy trình Spec-Driven Development
 
@@ -90,7 +90,7 @@ JetBrains Junie được dùng làm trợ lý lập trình để hỗ trợ phâ
 
 ### Xuất bản
 
-Workflow `.github/workflows/deploy-pages.yml` build tệp HTML độc lập và deploy lên GitHub Pages từ nhánh mặc định. Sau khi bật Pages cho repository và đặt nguồn thành **GitHub Actions**, mỗi lần push lên nhánh mặc định sẽ kích hoạt deploy. Repository dự kiến là [chihung93/semaphore-hero](https://github.com/chihung93/semaphore-hero).
+Workflow `.github/workflows/deploy-pages.yml` build HTML, chép kèm các ảnh nền và deploy lên GitHub Pages từ nhánh mặc định. Sau khi bật Pages cho repository và đặt nguồn thành **GitHub Actions**, mỗi lần push lên nhánh mặc định sẽ kích hoạt deploy. Repository dự kiến là [chihung93/semaphore-hero](https://github.com/chihung93/semaphore-hero).
 
 ### Bảo mật
 

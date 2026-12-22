@@ -1,6 +1,7 @@
 import { getSkin, getSkins } from '../render/skins.js';
 import { gameFonts, vietnameseFontSample } from '../core/fonts.js';
 import { gameBackgrounds } from '../core/backgrounds.js';
+import { resolveBackgroundAsset } from './background.js';
 import { defaultSelectedNumberColors } from './position-guide.js';
 
 function makeField(labelKey, control, t) {
@@ -113,11 +114,17 @@ function makeBackgroundField(value, onChange, t) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'background-picker-option';
+    button.dataset.backgroundId = background.id;
     button.setAttribute('aria-label', t(background.nameKey));
     button.setAttribute('aria-pressed', String(value === background.id));
     const thumbnail = document.createElement('span');
     thumbnail.className = 'background-thumbnail';
-    thumbnail.style.backgroundImage = background.art;
+    thumbnail.style.backgroundImage = background.thumbnailPaths?.length
+      ? [...background.thumbnailPaths].reverse()
+        .map((path) => `url("${resolveBackgroundAsset(path)}")`)
+        .join(', ')
+      : background.art;
+    thumbnail.style.imageRendering = background.pixelArt ? 'pixelated' : 'auto';
     const name = document.createElement('span');
     name.className = 'background-name';
     name.textContent = t(background.nameKey);

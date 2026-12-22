@@ -1,8 +1,9 @@
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
 import { createSkylineBridgeScript, embedSkylineCourier } from './opengame-embed.js';
+import { gameBackgrounds } from '../src/core/backgrounds.js';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const template = await readFile(resolve(projectRoot, 'index.html'), 'utf8');
@@ -20,6 +21,15 @@ const fontAssets = Object.fromEntries(await Promise.all(fontAssetPaths.map(async
   assetPath.slice('assets/fonts/'.length),
   (await readFile(resolve(projectRoot, assetPath))).toString('base64'),
 ])));
+const backgroundAssetPaths = [...new Set(gameBackgrounds.flatMap(({ imagePaths = [], thumbnailPaths = [] }) => [
+  ...imagePaths,
+  ...thumbnailPaths,
+]))];
+for (const assetPath of backgroundAssetPaths) {
+  const outputPath = resolve(projectRoot, 'dist', assetPath);
+  await mkdir(dirname(outputPath), { recursive: true });
+  await copyFile(resolve(projectRoot, assetPath), outputPath);
+}
 
 function inlineFontUrls(css) {
   return css.replace(/url\(["']?\.\.\/assets\/fonts\/([^"')]+)["']?\)/g, (match, fontPath) => {

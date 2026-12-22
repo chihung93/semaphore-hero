@@ -8,6 +8,13 @@ License: https://craftpix.net/file-licenses/
 
 Pack/product URL: TODO: add pack URL. No character sprites from the pack are used: the Body layers contain baked-in arms, so they cannot be cleanly adapted without redrawing or masking art.
 
+## Background art
+
+- `assets/background/free-sky-with-clouds-background-pixel-art-set/` and `assets/background/New free backgrounds part1/` through `part5/` are from [Free Sky Backgrounds by Free Game Assets on itch.io](https://free-game-assets.itch.io/free-sky-with-clouds-background-pixel-art-set).
+- The included `License.txt`/`license.txt`, `Free Assets Craftpix!.url`, and `Patreon.txt` files point to [CraftPix freebies](https://craftpix.net/freebies/), [CraftPix on Patreon](https://www.patreon.com/craftpix), and the [CraftPix license terms](https://craftpix.net/file-licenses/). Confirm those terms apply to the itch.io downloads before redistribution.
+- `assets/background/Final/` graveyard layers are attributed to [Anokolisa](https://www.patreon.com/Anokolisa). The included `Autor_note.txt` states commercial use is allowed and credit is optional.
+- `assets/background/Final/Social/Autor_note.txt` is retained as the source note; it is not an image asset.
+
 ## Fonts
 
 All fonts are bundled locally under `assets/fonts/`. Each is distributed under the SIL Open Font License 1.1; the corresponding license text is included beside the font files.

@@ -19,16 +19,48 @@ export function createCreditsView(t) {
   artSource.className = 'credits-art-source';
   const packUrl = document.createElement('p');
   const artDecision = document.createElement('p');
+  const backgroundHeading = document.createElement('h3');
+  const backgroundPackSource = document.createElement('p');
+  const backgroundCraftpixLicense = document.createElement('p');
+  const graveyardSource = document.createElement('p');
   const fontsHeading = document.createElement('h3');
   const fontList = document.createElement('ul');
   fontList.className = 'credits-font-list';
-  section.append(heading, artSource, packUrl, artDecision, fontsHeading, fontList);
+  section.append(
+    heading,
+    artSource,
+    packUrl,
+    artDecision,
+    backgroundHeading,
+    backgroundPackSource,
+    backgroundCraftpixLicense,
+    graveyardSource,
+    fontsHeading,
+    fontList,
+  );
 
   function update() {
     heading.textContent = t('creditsTitle');
     artSource.textContent = t('creditsCharacterArtSource');
     packUrl.textContent = t('creditsPackUrl');
     artDecision.textContent = t('creditsArtNotUsed');
+    backgroundHeading.textContent = t('creditsBackgroundHeading');
+    backgroundPackSource.replaceChildren(
+      document.createTextNode(`${t('creditsBackgroundPackSource')} `),
+      makeLink('https://free-game-assets.itch.io/free-sky-with-clouds-background-pixel-art-set', t('creditsBackgroundItchSource')),
+    );
+    backgroundCraftpixLicense.replaceChildren(
+      document.createTextNode(`${t('creditsBackgroundCraftpixLicense')} `),
+      makeLink('https://craftpix.net/freebies/', t('creditsSourceLabel')),
+      document.createTextNode(' · '),
+      makeLink('https://www.patreon.com/craftpix', t('creditsBackgroundCraftpixPatreon')),
+      document.createTextNode(' · '),
+      makeLink('https://craftpix.net/file-licenses/', t('creditsLicenseLabel')),
+    );
+    graveyardSource.replaceChildren(
+      document.createTextNode(`${t('creditsBackgroundFinalSource')} `),
+      makeLink('https://www.patreon.com/Anokolisa', t('creditsBackgroundFinalLink')),
+    );
     fontsHeading.textContent = t('creditsFontsHeading');
     fontList.replaceChildren(...gameFonts.map((font) => {
       const item = document.createElement('li');
