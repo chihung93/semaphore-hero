@@ -575,10 +575,6 @@ button:disabled {
   margin: 0;
 }
 
-.credits-art-source {
-  white-space: pre-line;
-}
-
 .credits-font-list {
   display: grid;
   gap: 10px;

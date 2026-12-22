@@ -1,13 +1,5 @@
 # Credits
 
-## Character-art pack (evaluated, not integrated)
-
-Character art: CraftPix.net - https://craftpix.net
-
-License: https://craftpix.net/file-licenses/
-
-Pack/product URL: TODO: add pack URL. No character sprites from the pack are used: the Body layers contain baked-in arms, so they cannot be cleanly adapted without redrawing or masking art.
-
 ## Background art
 
 - `assets/background/city/city.webp` (the default city background) is from the `Skyline Courier` template of [nexu-io/opengame](https://github.com/nexu-io/opengame), licensed under Apache License 2.0; see the `NOTICE.md` and `LICENSE-OpenGame.txt` beside it.

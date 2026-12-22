@@ -15,10 +15,6 @@ export function createCreditsView(t) {
   section.hidden = true;
 
   const heading = document.createElement('h2');
-  const artSource = document.createElement('p');
-  artSource.className = 'credits-art-source';
-  const packUrl = document.createElement('p');
-  const artDecision = document.createElement('p');
   const backgroundHeading = document.createElement('h3');
   const backgroundPackSource = document.createElement('p');
   const backgroundCraftpixLicense = document.createElement('p');
@@ -28,9 +24,6 @@ export function createCreditsView(t) {
   fontList.className = 'credits-font-list';
   section.append(
     heading,
-    artSource,
-    packUrl,
-    artDecision,
     backgroundHeading,
     backgroundPackSource,
     backgroundCraftpixLicense,
@@ -41,9 +34,6 @@ export function createCreditsView(t) {
 
   function update() {
     heading.textContent = t('creditsTitle');
-    artSource.textContent = t('creditsCharacterArtSource');
-    packUrl.textContent = t('creditsPackUrl');
-    artDecision.textContent = t('creditsArtNotUsed');
     backgroundHeading.textContent = t('creditsBackgroundHeading');
     backgroundPackSource.replaceChildren(
       document.createTextNode(`${t('creditsBackgroundPackSource')} `),
