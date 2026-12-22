@@ -1,10 +1,20 @@
 # Semaphore Hero
 
+**Live / Production:** [Play Semaphore Hero in your browser](https://chihung93.github.io/semaphore-hero/)
+
+> GitHub Pages currently returns HTTP 404; the play link will work once a deployment succeeds.
+
+![Semaphore Hero gameplay: the character signals K, highlighting 7:30 and 12:00 / Ảnh gameplay Semaphore Hero: nhân vật phát tín hiệu K, làm sáng vị trí 7:30 và 12:00](docs/semaphore-hero-gameplay.png)
+
 [English](#english) | [Tiếng Việt](#tiếng-việt)
 
 ## English
 
 Semaphore Hero is a web game that helps children and members of the Vietnamese Buddhist Youth Association learn and practice reading Semaphore. It runs in a browser, is designed to work offline, and can be packaged as a single standalone HTML file.
+
+### Web and mobile support
+
+Play in a modern desktop, tablet, or mobile browser. The responsive layout and touch-sized controls work on small screens; no native iOS/Android app or installation is required. You can also build a standalone HTML file to play locally.
 
 ### Architecture
 
@@ -45,6 +55,10 @@ The application has no backend, user accounts, or API keys. See [SECURITY.md](SE
 ## Tiếng Việt
 
 Semaphore Hero là trò chơi web giúp trẻ em và đoàn sinh Gia Đình Phật Tử Việt Nam học, luyện đọc Semaphore. Ứng dụng chạy trên trình duyệt, ưu tiên hoạt động ngoại tuyến và có thể đóng gói thành một tệp HTML độc lập.
+
+### Hỗ trợ web và di động
+
+Chơi bằng trình duyệt hiện đại trên máy tính, máy tính bảng hoặc điện thoại. Giao diện co giãn theo màn hình và các nút phù hợp thao tác cảm ứng; không cần cài ứng dụng iOS/Android. Có thể build một tệp HTML độc lập để chơi cục bộ.
 
 ### Kiến trúc
 
