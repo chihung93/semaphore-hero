@@ -8,8 +8,8 @@
 ### Semaphore Signal
 
 - **Purpose**: Biểu diễn một chữ cái hoặc tín hiệu điều khiển thành vị trí hai tay.
-- **Fields**: `token`, `leftPosition`, `rightPosition`, `kind` (`letter` or `control`).
-- **Rules**: Mỗi token ánh xạ đến đúng một cặp; `leftPosition` và `rightPosition` nằm trong 0–7; cặp được lưu theo thứ tự chuẩn `p ≤ q`. Bảng đã duyệt chỉ được khai báo trong `data/semaphore.js`.
+- **Fields**: `token`, `leftPosition`, `rightPosition`, `kind` (`letter` or `control`); `leftPosition` and `rightPosition` refer to the signaller's anatomical left and right arms.
+- **Rules**: Mỗi token ánh xạ đến đúng một cặp; `leftPosition` và `rightPosition` nằm trong 0–7 và được lưu theo thứ tự tay giải phẫu (trái, phải), không sắp xếp theo giá trị. Renderer phải đổi hai vị trí khi gán sang bên trái/phải theo góc nhìn người chơi. Bảng đã duyệt chỉ được khai báo trong `data/semaphore.js`.
 
 ### Practice Phrase
 

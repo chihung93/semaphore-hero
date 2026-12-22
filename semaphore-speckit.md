@@ -116,16 +116,15 @@ design/
 tests/
 scripts/build-single.js
 
-Hệ vị trí tay: mỗi tay có 8 vị trí, đánh số 0–7 theo chiều kim đồng hồ nhìn từ phía người xem. 0 = thẳng xuống (6:00), 1 = 7:30, 2 = 9:00, 3 = 10:30, 4 = thẳng lên (12:00), 5 = 1:30, 6 = 3:00, 7 = 4:30. Góc = vị trí × 45°.
+Hệ vị trí tay: các vị trí 0–7 biểu diễn hướng lá cờ trên mặt phẳng hình khi nhìn nhân vật từ phía trước: 0 = thẳng xuống (6:00), 1 = chéo xuống-trái (7:30), 2 = ngang-trái (9:00), 3 = chéo lên-trái (10:30), 4 = thẳng lên (12:00), 5 = chéo lên-phải (1:30), 6 = ngang-phải (3:00), 7 = chéo xuống-phải (4:30). Góc = vị trí × 45°.
 
-Bảng ký hiệu: cặp {p,q} với p ≤ q. Tay bên trái màn hình nhận p, tay bên phải màn hình nhận q (một tay có thể bắt chéo qua thân).
-A 0,1 | B 0,2 | C 0,3 | D 0,4 | E 0,5 | F 0,6 | G 0,7
-H 1,2 | I 1,3 | K 1,4 | L 1,5 | M 1,6 | N 1,7
-O 2,3 | P 2,4 | Q 2,5 | R 2,6 | S 2,7
-T 3,4 | U 3,5 | Y 3,6 | HỦY 3,7
-SỐ 4,5 | J/CHỮ 4,6 | V 4,7
-W 5,6 | X 5,7 | Z 6,7 | NGHỈ 0,0
-(LƯU Ý: bảng phải được đối chiếu với tài liệu chuẩn của GĐPT trước khi viết test.)
+`leftPosition`/`rightPosition` lưu tay trái/phải giải phẫu của người phát tín hiệu theo hướng dẫn LH/RH của ANBG; không sắp cặp theo `p ≤ q`. Khi nhân vật hướng mặt ra trước, tay phải giải phẫu nằm phía trái người xem và tay trái nằm phía phải người xem. Các cặp dưới đây được ghi theo thứ tự (LH, RH):
+A 0,1 | B 0,2 | C 0,3 | D 0,4 | E 5,0 | F 6,0 | G 7,0
+H 1,2 | I 1,4 | J/CHỮ 6,4 | K 4,1 | L 5,1 | M 6,1 | N 7,1
+O 3,2 | P 4,2 | Q 5,2 | R 6,2 | S 7,2
+T 4,3 | U 5,3 | Y 6,3 | HỦY 7,3
+SỐ 5,4 | V 7,4
+W 6,5 | X 7,5 | Z 6,7 | NGHỈ 0,0
 
 API logic thuần:
 - normalize(text, {lang, diacritics:"strip"|"telex"}) → {text, warnings[]}

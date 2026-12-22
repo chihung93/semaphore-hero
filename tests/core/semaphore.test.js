@@ -15,13 +15,12 @@ test('contains every letter and the three non-letter control signals', () => {
   assert.equal(entries.length, 29);
 });
 
-test('uses sorted arm positions in the supported range', () => {
+test('uses anatomical arm positions in the supported range', () => {
   for (const { leftPosition, rightPosition } of Object.values(semaphore)) {
     assert.ok(Number.isInteger(leftPosition));
     assert.ok(Number.isInteger(rightPosition));
     assert.ok(leftPosition >= 0 && leftPosition <= 7);
     assert.ok(rightPosition >= 0 && rightPosition <= 7);
-    assert.ok(leftPosition <= rightPosition);
   }
 });
 

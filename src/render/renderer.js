@@ -1,4 +1,9 @@
-import { interpolatePosition, positionVector, transitionProgress } from './tween.js';
+import {
+  interpolatePosition,
+  mapSemaphorePositionsToViewerSides,
+  positionVector,
+  transitionProgress,
+} from './tween.js';
 
 function roundedRect(context, x, y, width, height, radius) {
   const size = Math.min(radius, width / 2, height / 2);
@@ -273,6 +278,7 @@ function drawCatCharacter(context, canvasWidth, canvasHeight, skin) {
   const armLength = Math.min(canvasWidth * 0.26, 76 * scale);
   const leftShoulder = { x: centerX - 20 * scale, y: shoulderY };
   const rightShoulder = { x: centerX + 20 * scale, y: shoulderY };
+  const { viewerLeftPosition, viewerRightPosition } = mapSemaphorePositionsToViewerSides(skin);
 
   context.strokeStyle = outlineColor;
   context.lineWidth = 9 * scale;
@@ -312,8 +318,8 @@ function drawCatCharacter(context, canvasWidth, canvasHeight, skin) {
   context.fill();
   context.globalAlpha = 1;
 
-  drawArm(context, leftShoulder, skin.leftPosition, armLength, shirtColor, furColor, skin.flagColors, scale);
-  drawArm(context, rightShoulder, skin.rightPosition, armLength, shirtColor, furColor, skin.flagColors, scale);
+  drawArm(context, leftShoulder, viewerLeftPosition, armLength, shirtColor, furColor, skin.flagColors, scale);
+  drawArm(context, rightShoulder, viewerRightPosition, armLength, shirtColor, furColor, skin.flagColors, scale);
 
   context.fillStyle = outlineColor;
   context.beginPath();
@@ -409,6 +415,7 @@ function drawCharacter(context, canvasWidth, canvasHeight, skin) {
   const armLength = Math.min(canvasWidth * 0.32, 90 * scale);
   const leftShoulder = { x: centerX - 21 * scale, y: shoulderY };
   const rightShoulder = { x: centerX + 21 * scale, y: shoulderY };
+  const { viewerLeftPosition, viewerRightPosition } = mapSemaphorePositionsToViewerSides(skin);
 
   context.fillStyle = '#100e20';
   roundedRect(context, centerX - 31 * scale, shoulderY - 5 * scale, 62 * scale, 83 * scale, 12 * scale);
@@ -451,8 +458,8 @@ function drawCharacter(context, canvasWidth, canvasHeight, skin) {
   context.globalAlpha = 1;
   drawHeadwear(context, clothing.headwear, centerX, headY, palette, scale);
 
-  drawArm(context, leftShoulder, skin.leftPosition, armLength, shirtColor, skinColor, skin.flagColors, scale);
-  drawArm(context, rightShoulder, skin.rightPosition, armLength, shirtColor, skinColor, skin.flagColors, scale);
+  drawArm(context, leftShoulder, viewerLeftPosition, armLength, shirtColor, skinColor, skin.flagColors, scale);
+  drawArm(context, rightShoulder, viewerRightPosition, armLength, shirtColor, skinColor, skin.flagColors, scale);
 
   if (clothing.suspenders) {
     context.strokeStyle = palette.suspenders ?? '#1f3a68';
@@ -473,8 +480,8 @@ function drawCharacter(context, canvasWidth, canvasHeight, skin) {
   }
 
   const sleeveLength = clothing.sleeves === 'long' ? 39 * scale : 24 * scale;
-  drawSleeve(context, leftShoulder, skin.leftPosition, sleeveLength, shirtColor, clothing.sleeves === 'short-puffed', scale);
-  drawSleeve(context, rightShoulder, skin.rightPosition, sleeveLength, shirtColor, clothing.sleeves === 'short-puffed', scale);
+  drawSleeve(context, leftShoulder, viewerLeftPosition, sleeveLength, shirtColor, clothing.sleeves === 'short-puffed', scale);
+  drawSleeve(context, rightShoulder, viewerRightPosition, sleeveLength, shirtColor, clothing.sleeves === 'short-puffed', scale);
   drawCollar(context, clothing.collar, centerX, shoulderY, scale);
 
   if (clothing.epaulettes) {

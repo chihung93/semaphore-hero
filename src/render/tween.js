@@ -1,5 +1,12 @@
 const poseTransitionFraction = 0.2;
 
+export function mapSemaphorePositionsToViewerSides({ leftPosition, rightPosition }) {
+  return {
+    viewerLeftPosition: rightPosition,
+    viewerRightPosition: leftPosition,
+  };
+}
+
 export function interpolatePosition(from, to, progress) {
   const amount = Math.max(0, Math.min(1, progress));
   const difference = ((to - from + 4) % 8 + 8) % 8 - 4;

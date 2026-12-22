@@ -3,7 +3,12 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import { characterModels } from './model-catalog.js';
 import { getFlagWaveOffset } from './flag-wave.js';
-import { interpolatePosition, positionVector, transitionProgress } from './tween.js';
+import {
+  interpolatePosition,
+  mapSemaphorePositionsToViewerSides,
+  positionVector,
+  transitionProgress,
+} from './tween.js';
 
 const modelNames = Object.fromEntries(characterModels.map(({ id, assetName }) => [id, assetName]));
 const equippedPropNames = new Set([
@@ -360,8 +365,9 @@ export function createThreeHeroView(canvas, { onReady = () => {}, onUnavailable 
 
   function renderPose() {
     if (!ready || unavailable) return;
-    orientArm(hero, 'viewerLeft', pose.leftPosition, leftFlag);
-    orientArm(hero, 'viewerRight', pose.rightPosition, rightFlag);
+    const { viewerLeftPosition, viewerRightPosition } = mapSemaphorePositionsToViewerSides(pose);
+    orientArm(hero, 'viewerLeft', viewerLeftPosition, leftFlag);
+    orientArm(hero, 'viewerRight', viewerRightPosition, rightFlag);
     updateArmHighlight(hero, 'viewerLeft');
     updateArmHighlight(hero, 'viewerRight');
     const phase = performance.now() * 0.006;

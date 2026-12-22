@@ -51,6 +51,60 @@ test('renders 2D heroes directly at device resolution with two visible flag pole
   assert.equal(context.calls.some(([name]) => name === 'drawImage'), false);
 });
 
+test('renders ANBG hand positions on the correct viewer sides for both 2D character styles', () => {
+  const previousWindow = globalThis.window;
+  globalThis.window = { devicePixelRatio: 1 };
+  const characters = [
+    { skin: { species: 'cat', palette: {}, clothing: {}, flagColors: ['#d62828', '#ffffff'] }, shoulderOffset: 20, shoulderY: 290 * 0.49, armLength: 76 },
+    { skin: { palette: {}, clothing: {}, flagColors: ['#d62828', '#ffffff'] }, shoulderOffset: 21, shoulderY: 290 * 0.41, armLength: 90 },
+  ];
+  const diagonal = Math.SQRT1_2;
+  const poses = [
+    { token: 'A', leftPosition: 0, rightPosition: 1, viewerLeft: [-diagonal, diagonal], viewerRight: [0, 1] },
+    { token: 'E', leftPosition: 5, rightPosition: 0, viewerLeft: [0, 1], viewerRight: [diagonal, -diagonal] },
+    { token: 'H', leftPosition: 1, rightPosition: 2, viewerLeft: [-1, 0], viewerRight: [-diagonal, diagonal] },
+    { token: 'I', leftPosition: 1, rightPosition: 4, viewerLeft: [0, -1], viewerRight: [-diagonal, diagonal] },
+    { token: 'K', leftPosition: 4, rightPosition: 1, viewerLeft: [-diagonal, diagonal], viewerRight: [0, -1] },
+  ];
+
+  try {
+    for (const { skin, shoulderOffset, shoulderY, armLength } of characters) {
+      const leftShoulderX = 150 - shoulderOffset;
+      const rightShoulderX = 150 + shoulderOffset;
+      for (const { token, leftPosition, rightPosition, viewerLeft, viewerRight } of poses) {
+        const context = makeContext();
+        const canvas = {
+          width: 0,
+          height: 0,
+          getContext: () => context,
+          getBoundingClientRect: () => ({ width: 300, height: 290 }),
+        };
+        const containsArmLine = (shoulderX, [directionX, directionY]) => context.calls.some(([name, x, y], index) => name === 'moveTo'
+          && Math.abs(x - shoulderX) < 0.001
+          && Math.abs(y - shoulderY) < 0.001
+          && context.calls[index + 1]?.[0] === 'lineTo'
+          && Math.abs(context.calls[index + 1][1] - (shoulderX + directionX * armLength)) < 0.001
+          && Math.abs(context.calls[index + 1][2] - (shoulderY + directionY * armLength)) < 0.001);
+
+        drawCharacterFrame(
+          canvas,
+          skin,
+          { leftPosition, rightPosition },
+          { leftPosition, rightPosition },
+          1,
+          true,
+        );
+
+        assert.equal(containsArmLine(leftShoulderX, viewerLeft), true, `${token} viewer-left arm`);
+        assert.equal(containsArmLine(rightShoulderX, viewerRight), true, `${token} viewer-right arm`);
+      }
+    }
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+  }
+});
+
 test('renders a simple cat mascot over a transparent canvas', () => {
   const previousWindow = globalThis.window;
   globalThis.window = { devicePixelRatio: 1 };
