@@ -2,8 +2,6 @@
 
 **Live / Production:** [Play Semaphore Hero in your browser](https://chihung93.github.io/semaphore-hero/)
 
-> GitHub Pages currently returns HTTP 404; the play link will work once a deployment succeeds.
-
 ![Semaphore Hero gameplay: the character signals K, highlighting 7:30 and 12:00 / Ảnh gameplay Semaphore Hero: nhân vật phát tín hiệu K, làm sáng vị trí 7:30 và 12:00](docs/semaphore-hero-gameplay.png)
 
 [English](#english) | [Tiếng Việt](#tiếng-việt)

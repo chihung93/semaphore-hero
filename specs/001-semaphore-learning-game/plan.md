@@ -1,5 +1,7 @@
 # Implementation Plan: Semaphore Hero
 
+> **Cập nhật 2026-12-23:** Chế độ Đố và Run đã được gỡ khỏi trò chơi. Các nội dung về Đố, điểm số và Run/Skyline Courier bên dưới chỉ còn giá trị lịch sử.
+
 **Branch**: `001-semaphore-learning-game` | **Date**: 2026-12-19 | **Spec**: [spec.md](./spec.md)
 
 ## Summary

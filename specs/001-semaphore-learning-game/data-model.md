@@ -1,5 +1,7 @@
 # Data Model: Semaphore Hero
 
+> **Cập nhật 2026-12-23:** Chế độ Đố và Run đã được gỡ khỏi trò chơi. Các nội dung về Đố, điểm số và Run/Skyline Courier bên dưới chỉ còn giá trị lịch sử.
+
 **Feature**: [spec.md](./spec.md)
 **Plan**: [plan.md](./plan.md)
 
@@ -19,7 +21,7 @@
 
 ### Character Skin
 
-- **Purpose**: Cấu hình nhân vật duy nhất đang phát hành là `Cute Semaphore Cat`.
+- **Purpose**: Cấu hình mười ba nhân vật đang phát hành; mặc định là `Cute Semaphore Cat`.
 - **Fields**: `id`, `role`, `nameKey`, `species`, `palette`, `clothing`, `flagColors`, `flagSplit`, optional `badge`.
 - **Rules**: `nameKey` tham chiếu bản dịch trong `data/i18n.json`. Renderer dùng cùng hệ thống tay/cờ cho mọi tư thế. Mọi nhân vật cũ không còn trong registry đều khôi phục thành `Cute Semaphore Cat`.
 

@@ -12,8 +12,6 @@ import { playFlagSwish, setMuted } from './audio/sfx.js';
 import { createPlayerView } from './ui/player.js';
 import { createChartView } from './ui/chart.js';
 import { applySelectedNumberColors } from './ui/position-guide.js';
-import { createQuizView } from './ui/quiz.js';
-import { createRunnerView } from './ui/runner.js';
 import { createSettingsPanel } from './ui/settings.js';
 import { applyGameFont } from './ui/font-loader.js';
 import { applyGameBackground } from './ui/background.js';
@@ -66,19 +64,13 @@ navigation.setAttribute('aria-label', t('appTitle'));
 const learnTab = makeElement('button', 'view-tab', t('navLearn'));
 learnTab.type = 'button';
 learnTab.setAttribute('aria-pressed', 'true');
-const quizTab = makeElement('button', 'view-tab', t('navQuiz'));
-quizTab.type = 'button';
-quizTab.setAttribute('aria-pressed', 'false');
 const chartTab = makeElement('button', 'view-tab', t('navChart'));
 chartTab.type = 'button';
 chartTab.setAttribute('aria-pressed', 'false');
-const courierTab = makeElement('button', 'view-tab', t('navCourier'));
-courierTab.type = 'button';
-courierTab.setAttribute('aria-pressed', 'false');
 const creditsTab = makeElement('button', 'view-tab', t('navCredits'));
 creditsTab.type = 'button';
 creditsTab.setAttribute('aria-pressed', 'false');
-navigation.append(learnTab, quizTab, chartTab, courierTab, creditsTab);
+navigation.append(learnTab, chartTab, creditsTab);
 const player = createPlayerView(t);
 const settingsPanel = createSettingsPanel({
   settings,
@@ -87,18 +79,12 @@ const settingsPanel = createSettingsPanel({
 });
 const learningPanel = makeElement('div', 'learning-panel');
 learningPanel.append(player.element, settingsPanel.element);
-const quizView = createQuizView({
-  t,
-  getSettings: () => settings,
-  getPhrases: plannedPhrases,
-});
 const chartView = createChartView({
   t,
   onSelect: showChartSignal,
 });
-const courierView = createRunnerView(t, () => settings.fontId);
 const creditsView = createCreditsView(t);
-app?.replaceChildren(header, navigation, learningPanel, quizView.element, chartView.element, courierView.element, creditsView.element);
+app?.replaceChildren(header, navigation, learningPanel, chartView.element, creditsView.element);
 
 let frames = [];
 let sessionPhrases = [];
@@ -115,7 +101,6 @@ let chartAnimationFrame = 0;
 let chartPose = { leftPosition: 0, rightPosition: 0 };
 let chartCurrentPose = { ...chartPose };
 let playerPose = { leftPosition: 0, rightPosition: 0 };
-let currentView = 'learn';
 let audioUnavailable = false;
 
 function chooseSamples() {
@@ -140,15 +125,11 @@ function refreshLocalizedInterface() {
   languageSelect.value = settings.language;
   navigation.setAttribute('aria-label', t('appTitle'));
   learnTab.textContent = t('navLearn');
-  quizTab.textContent = t('navQuiz');
   chartTab.textContent = t('navChart');
-  courierTab.textContent = t('navCourier');
   creditsTab.textContent = t('navCredits');
   player.updateLabels(t);
   settingsPanel.update(settings);
-  quizView.updateLabels(t);
   chartView.updateLabels(t);
-  courierView.updateLabels(t);
   creditsView.update();
   document.title = t('appTitle');
 }
@@ -554,25 +535,14 @@ function updateSetting(key, value) {
 }
 
 function showView(view) {
-  const isQuiz = view === 'quiz';
   const isLearn = view === 'learn';
-  const isCourier = view === 'courier';
   const isCredits = view === 'credits';
-  currentView = view;
-  if (isQuiz && (sessionState === 'playing' || sessionState === 'paused')) stopSession(false);
   learningPanel.hidden = !isLearn;
-  quizView.element.hidden = !isQuiz;
   chartView.element.hidden = view !== 'chart';
-  courierView.element.hidden = !isCourier;
   creditsView.element.hidden = !isCredits;
   learnTab.setAttribute('aria-pressed', String(isLearn));
-  quizTab.setAttribute('aria-pressed', String(isQuiz));
   chartTab.setAttribute('aria-pressed', String(view === 'chart'));
-  courierTab.setAttribute('aria-pressed', String(isCourier));
   creditsTab.setAttribute('aria-pressed', String(isCredits));
-  courierView.setActive(isCourier);
-  if (isQuiz) quizView.activate();
-  else quizView.deactivate();
   syncCharacterMode();
   if (view === 'chart') renderChartPose(chartCurrentPose, chartCurrentPose, 1, true);
 }
@@ -596,9 +566,7 @@ window.addEventListener('resize', () => {
   if (currentFrameIndex >= 0) drawFrame(currentFrameIndex, elapsedNow());
 });
 learnTab.addEventListener('click', () => showView('learn'));
-quizTab.addEventListener('click', () => showView('quiz'));
 chartTab.addEventListener('click', () => showView('chart'));
-courierTab.addEventListener('click', () => showView('courier'));
 creditsTab.addEventListener('click', () => showView('credits'));
 
 const initialPose = { leftPosition: 0, rightPosition: 0 };

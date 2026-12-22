@@ -4,6 +4,8 @@ description: "Dependency-ordered implementation tasks for Semaphore Hero"
 
 # Tasks: Semaphore Hero
 
+> **Cập nhật 2026-12-23:** Chế độ Đố và Run đã được gỡ khỏi trò chơi. Các nội dung về Đố, điểm số và Run/Skyline Courier bên dưới chỉ còn giá trị lịch sử.
+
 **Input**: Design documents from `specs/001-semaphore-learning-game/`
 
 **Prerequisites**: `plan.md`, `spec.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md`

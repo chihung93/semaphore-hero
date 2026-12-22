@@ -1,5 +1,7 @@
 # Feature Specification: Trò chơi học Semaphore – Semaphore Hero
 
+> **Cập nhật 2026-12-23:** Chế độ Đố và Run đã được gỡ khỏi trò chơi. Các nội dung về Đố, điểm số và Run/Skyline Courier bên dưới chỉ còn giá trị lịch sử.
+
 **Feature Branch**: `001-semaphore-learning-game`
 
 **Created**: 2026-12-19
@@ -19,6 +21,10 @@
 - Q: Độ tuổi nào là nhóm người chơi trọng tâm mà nội dung và giao diện cần ưu tiên? → A: Ưu tiên đoàn sinh ngành Thiếu; Oanh Vũ vẫn là nhóm người dùng.
 - Q: Bạn có muốn thêm khẩu hiệu hoặc bài học riêng của GĐPT vào kho câu mẫu không? → A: Đề xuất bổ sung sau; ban đầu dùng câu mẫu thông dụng phù hợp trẻ em.
 - Q: Bạn duyệt bảng ký hiệu và quy ước vị trí tay trước khi lập plan chứ? → A: Duyệt nguyên bảng và quy ước vị trí tay đã trình bày.
+
+### Session 2026-12-23
+
+- Q: Có giữ chế độ Đố và Run không? → A: Không; gỡ cả hai. User Story 2, User Story 4, FR-013, FR-022 và FR-023 không còn áp dụng. Ảnh thành phố của OpenGame vẫn là phông nền mặc định và vẫn được ghi công.
 
 ## User Scenarios & Testing *(mandatory)*
 

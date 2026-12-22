@@ -10,6 +10,7 @@ Pack/product URL: TODO: add pack URL. No character sprites from the pack are use
 
 ## Background art
 
+- `assets/background/city/city.webp` (the default city background) is from the `Skyline Courier` template of [nexu-io/opengame](https://github.com/nexu-io/opengame), licensed under Apache License 2.0; see the `NOTICE.md` and `LICENSE-OpenGame.txt` beside it.
 - `assets/background/free-sky-with-clouds-background-pixel-art-set/` and `assets/background/New free backgrounds part1/` through `part5/` are from [Free Sky Backgrounds by Free Game Assets on itch.io](https://free-game-assets.itch.io/free-sky-with-clouds-background-pixel-art-set).
 - The included `License.txt`/`license.txt`, `Free Assets Craftpix!.url`, and `Patreon.txt` files point to [CraftPix freebies](https://craftpix.net/freebies/), [CraftPix on Patreon](https://www.patreon.com/craftpix), and the [CraftPix license terms](https://craftpix.net/file-licenses/). Confirm those terms apply to the itch.io downloads before redistribution.
 - `assets/background/Final/` graveyard layers are attributed to [Anokolisa](https://www.patreon.com/Anokolisa). The included `Autor_note.txt` states commercial use is allowed and credit is optional.

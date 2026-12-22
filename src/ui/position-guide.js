@@ -28,7 +28,7 @@ export function applySelectedNumberColors(backgroundColor, borderColor, textColo
 export function createPositionGuide(t, canvases) {
   const cityArt = globalThis.__SEMAPHORE_CITY_ART__
     ? `url("data:image/webp;base64,${globalThis.__SEMAPHORE_CITY_ART__}")`
-    : 'url("./assets/opengame/skyline-courier/city.webp")';
+    : 'url("./assets/background/city/city.webp")';
   document.documentElement.style.setProperty('--city-art', cityArt);
 
   const guide = document.createElement('div');

@@ -2,7 +2,6 @@ import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
-import { createSkylineBridgeScript, embedSkylineCourier } from './opengame-embed.js';
 import { gameBackgrounds } from '../src/core/backgrounds.js';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -40,32 +39,9 @@ function inlineFontUrls(css) {
 }
 
 const styles = inlineFontUrls(sourceStyles);
-const fontFaceStyles = sourceStyles.match(/@font-face\s*\{[^}]*\}/g) ?? [];
-const fontVariableStyles = [...sourceStyles.matchAll(/(:root(?:\[data-font-id="[^"]+"\])?)\s*\{([^}]*)\}/g)]
-  .flatMap(([, selector, declarations]) => {
-    const family = declarations.match(/--game-font-family:\s*([^;]+);/);
-    return family ? [`${selector} { --game-font-family: ${family[1]}; }`] : [];
-  });
-const skylineFontStyles = inlineFontUrls([
-  ...fontFaceStyles,
-  ...fontVariableStyles,
-  'body { font-family: var(--game-font-family) !important; }',
-].join('\n'));
-const cityAsset = (await readFile(resolve(projectRoot, 'assets/opengame/skyline-courier/city.webp'))).toString('base64');
-const openGameNotice = await readFile(resolve(projectRoot, 'assets/opengame/skyline-courier/NOTICE.md'), 'utf8');
-const openGameLicense = await readFile(resolve(projectRoot, 'assets/opengame/skyline-courier/LICENSE-OpenGame.txt'), 'utf8');
-const skylineTemplate = await readFile(resolve(projectRoot, 'assets/opengame/skyline-courier/template-source.html'), 'utf8');
-const skylineSdk = await readFile(resolve(projectRoot, 'assets/opengame/skyline-courier/sdk.js'), 'utf8');
-const skylineAssets = Object.fromEntries(await Promise.all(['city.webp', 'courier.webp'].map(async (name) => [
-  name,
-  `data:image/webp;base64,${(await readFile(resolve(projectRoot, `assets/opengame/skyline-courier/assets/${name}`))).toString('base64')}`,
-])));
-const skylineGame = embedSkylineCourier({
-  template: skylineTemplate,
-  sdk: skylineSdk,
-  assets: skylineAssets,
-  bridge: createSkylineBridgeScript(skylineFontStyles),
-});
+const cityAsset = (await readFile(resolve(projectRoot, 'assets/background/city/city.webp'))).toString('base64');
+const openGameNotice = await readFile(resolve(projectRoot, 'assets/background/city/NOTICE.md'), 'utf8');
+const openGameLicense = await readFile(resolve(projectRoot, 'assets/background/city/LICENSE-OpenGame.txt'), 'utf8');
 
 async function findSkinFiles(directory) {
   let entries;
@@ -93,7 +69,6 @@ const skins = skinGroups.flatMap((group) => Array.isArray(group) ? group : [grou
 skins.sort((left, right) => left.id.localeCompare(right.id));
 const skinScript = `<script>window.__SEMAPHORE_HERO_SKINS__=${JSON.stringify(skins).replace(/</g, '\\u003c')}</script>`;
 const cityScript = `<script>window.__SEMAPHORE_CITY_ART__=${JSON.stringify(cityAsset)}</script>`;
-const skylineScript = `<script>window.__SEMAPHORE_SKYLINE_GAME__=${JSON.stringify(skylineGame).replace(/</g, '\\u003c')}</script>`;
 const licenseScript = `<script type="application/json" id="third-party-licenses">${JSON.stringify({ notice: openGameNotice, license: openGameLicense }).replace(/</g, '\\u003c')}</script>`;
 const result = await esbuild.build({
   entryPoints: [resolve(projectRoot, 'src/main.js')],
@@ -111,7 +86,6 @@ const html = template
   .replace(/<link\b[^>]*data-bundle-styles[^>]*>/i, () => `<style>${styles}</style>`)
   .replace('<!-- BUNDLE-SKINS -->', () => skinScript)
   .replace('<!-- BUNDLE-CITY -->', () => cityScript)
-  .replace('<!-- BUNDLE-SKYLINE -->', () => skylineScript)
   .replace('<!-- BUNDLE-LICENSES -->', () => licenseScript)
   .replace(/<script\b[^>]*data-bundle-entry[^>]*><\/script>/i, () => `<script>${script}</script>`);
 
@@ -120,7 +94,6 @@ const remainingPlaceholders = [
   'data-bundle-entry',
   '<!-- BUNDLE-SKINS -->',
   '<!-- BUNDLE-CITY -->',
-  '<!-- BUNDLE-SKYLINE -->',
   '<!-- BUNDLE-LICENSES -->',
 ].filter((placeholder) => html.includes(placeholder));
 

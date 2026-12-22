@@ -164,7 +164,7 @@ button {
 
 .view-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -348,11 +348,6 @@ button:disabled {
   margin-bottom: 12px;
 }
 
-.quiz-view {
-  display: grid;
-  gap: 12px;
-}
-
 .chart-view {
   display: grid;
   gap: 12px;
@@ -397,63 +392,6 @@ button:disabled {
 
 .random-phrases-button {
   grid-column: 1 / -1;
-}
-
-.quiz-stage {
-  overflow: hidden;
-  border: 2px solid #ffc857;
-  border-radius: 2px;
-  background: #17132c;
-}
-
-.quiz-progress,
-.replay-note,
-.quiz-feedback,
-.result-total-score,
-.result-accuracy,
-.result-round-time {
-  margin: 0;
-  color: #f5e8c8;
-  font-weight: 650;
-}
-
-.quiz-answer {
-  display: grid;
-  gap: 10px;
-}
-
-.quiz-answer label {
-  color: #f5e8c8;
-  font-weight: 700;
-}
-
-.quiz-answer input {
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 12px;
-  border: 2px solid #81799d;
-  border-radius: 2px;
-  color: #fff1c8;
-  background: #110f20;
-}
-
-.quiz-results {
-  display: grid;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 1px solid #81799d;
-}
-
-.quiz-results h3 {
-  margin: 0;
-  color: #ffc857;
-}
-
-.quiz-results ol {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-  padding-left: 26px;
 }
 
 .settings-grid {
@@ -826,9 +764,7 @@ body {
 #app .learning-panel,
 #app .learning-view,
 #app .settings-panel,
-#app .quiz-view,
 #app .chart-view,
-#app .courier-view,
 #app .view-tabs {
   min-width: 0;
   max-width: 100%;
@@ -836,7 +772,7 @@ body {
 
 #app .view-tabs {
   width: 100%;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 #app .app-header {
@@ -933,21 +869,17 @@ body {
 }
 
 #app .learning-panel,
-#app .quiz-view,
-#app .chart-view,
-#app .courier-view {
+#app .chart-view {
   gap: 14px;
 }
 
 #app .learning-view > label,
-#app .settings-grid label,
-#app .quiz-answer label {
+#app .settings-grid label {
   color: #425b7f;
   font-weight: 800;
 }
 
 #app #phrase-input,
-#app .quiz-answer input,
 #app .settings-grid input[type="number"],
 #app .settings-grid select {
   min-height: 48px;
@@ -972,8 +904,7 @@ body {
 }
 
 #app .character-stage,
-#app .chart-stage,
-#app .quiz-stage {
+#app .chart-stage {
   overflow: visible;
   border: 0;
   border-radius: 22px;
@@ -983,22 +914,6 @@ body {
 #app .character-canvas {
   border-radius: 18px;
   image-rendering: auto;
-}
-
-#app .quiz-stage {
-  display: grid;
-  min-height: 225px;
-  place-items: center;
-  padding: 10px;
-  border: 2px solid #fff;
-  background: radial-gradient(circle at 50% 20%, #f9ffff, #ccebf1);
-  box-shadow: inset 0 0 0 5px rgb(255 255 255 / 28%), 0 6px 0 #b6d2e6;
-}
-
-#app .quiz-stage .character-canvas {
-  width: 100%;
-  height: min(68vw, 270px);
-  max-width: 320px;
 }
 
 #app .position-guide {
@@ -1086,13 +1001,7 @@ body {
 }
 
 #app .progress-copy,
-#app .time-readouts,
-#app .quiz-progress,
-#app .replay-note,
-#app .quiz-feedback,
-#app .result-total-score,
-#app .result-accuracy,
-#app .result-round-time {
+#app .time-readouts {
   color: #5c7190;
   font-weight: 750;
 }
@@ -1137,14 +1046,6 @@ body {
   color: #fff;
   background: linear-gradient(145deg, #ff9470, #ed5c64);
   box-shadow: 0 4px 0 #ce4854;
-}
-
-#app .quiz-results {
-  border-color: #d7e1ef;
-}
-
-#app .quiz-results h3 {
-  color: #304e7e;
 }
 
 @media (min-width: 560px) {
@@ -1247,7 +1148,6 @@ body::before {
 #app .learning-panel,
 #app .learning-view,
 #app .settings-panel,
-#app .quiz-view,
 #app .chart-view,
 #app .view-tabs {
   min-width: 0;
@@ -1290,7 +1190,7 @@ body::before {
 
 #app .view-tabs {
   width: 100%;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 7px;
   padding: 6px;
   border: 1px solid rgb(139 166 173 / 33%);
@@ -1362,21 +1262,18 @@ body::before {
 }
 
 #app .learning-panel,
-#app .quiz-view,
 #app .chart-view {
   display: grid;
   gap: 14px;
 }
 
 #app .learning-view > label,
-#app .settings-grid label,
-#app .quiz-answer label {
+#app .settings-grid label {
   color: #e2e8e4;
   font-weight: 750;
 }
 
 #app #phrase-input,
-#app .quiz-answer input,
 #app .settings-grid select,
 #app .settings-grid input[type="number"] {
   width: 100%;
@@ -1395,8 +1292,7 @@ body::before {
   resize: vertical;
 }
 
-#app #phrase-input::placeholder,
-#app .quiz-answer input::placeholder {
+#app #phrase-input::placeholder {
   color: #9cadb1;
   opacity: 1;
 }
@@ -1410,8 +1306,7 @@ body::before {
 }
 
 #app .character-stage,
-#app .chart-stage,
-#app .quiz-stage {
+#app .chart-stage {
   overflow: hidden;
   border: 1px solid rgb(113 145 156 / 46%);
   border-radius: 7px;
@@ -1526,13 +1421,7 @@ body::before {
 }
 
 #app .progress-copy,
-#app .time-readouts,
-#app .quiz-progress,
-#app .replay-note,
-#app .quiz-feedback,
-#app .result-total-score,
-#app .result-accuracy,
-#app .result-round-time {
+#app .time-readouts {
   color: #c3d0ce;
   font-weight: 750;
 }
@@ -1605,55 +1494,6 @@ body::before {
 
 #app .random-phrases-button {
   grid-column: 1 / -1;
-}
-
-#app .quiz-stage {
-  display: grid;
-  min-height: 225px;
-  place-items: center;
-  padding: 10px;
-  background:
-    linear-gradient(180deg, rgb(7 13 19 / 35%), rgb(7 13 19 / 72%)),
-    var(--city-art, linear-gradient(145deg, #142936, #334956));
-  background-position: center;
-  background-size: cover;
-}
-
-#app .quiz-stage .character-canvas {
-  width: 100%;
-  height: min(68vw, 270px);
-  max-width: 320px;
-}
-
-#app .quiz-answer {
-  gap: 10px;
-}
-
-#app .quiz-results {
-  gap: 10px;
-  border-color: var(--city-border);
-}
-
-#app .quiz-results h3 {
-  color: var(--city-amber);
-}
-
-#app .courier-view {
-  padding: 12px;
-}
-
-#app .courier-view h2 {
-  margin-bottom: 0;
-}
-
-#app .courier-frame {
-  display: block;
-  width: 100%;
-  height: min(72vh, 700px);
-  min-height: 520px;
-  border: 1px solid var(--city-border);
-  border-radius: 6px;
-  background: #101820;
 }
 
 @media (min-width: 560px) {
@@ -1758,7 +1598,7 @@ body::before {
   }
 
   #app .view-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   #app .chart-grid {
@@ -1769,15 +1609,5 @@ body::before {
     min-width: 50px;
     padding-inline: 3px;
     white-space: normal;
-  }
-
-  #app .quiz-answer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) max-content;
-  }
-
-  #app .quiz-answer input {
-    min-width: 0;
-    width: 100%;
   }
 }

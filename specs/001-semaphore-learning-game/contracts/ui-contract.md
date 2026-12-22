@@ -1,5 +1,7 @@
 # UI Contract: Semaphore Hero
 
+> **Cập nhật 2026-12-23:** Chế độ Đố và Run đã được gỡ khỏi trò chơi. Các nội dung về Đố, điểm số và Run/Skyline Courier bên dưới chỉ còn giá trị lịch sử.
+
 **Feature**: [spec.md](../spec.md)
 
 This document defines user-visible behavior and controls. All displayed copy is supplied by `data/i18n.json` in Vietnamese and English; labels below identify concepts, not hard-coded strings.
