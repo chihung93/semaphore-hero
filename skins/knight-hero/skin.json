@@ -1,0 +1,21 @@
+{
+  "id": "knight-hero",
+  "role": "knight-hero",
+  "nameKey": "heroKnight",
+  "species": "knight",
+  "palette": {
+    "skin": "#8f9db0",
+    "face": "#f6c9a0",
+    "light": "#dfe7f0",
+    "dark": "#66758a",
+    "shirt": "#b4c1d1",
+    "pants": "#3f7fc4",
+    "plume": "#3fae8a",
+    "leather": "#8a5a3a",
+    "accent": "#ffcf4a"
+  },
+  "flagColors": [
+    "#d62828",
+    "#ffffff"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pixel-hero",
+  "role": "pixel-hero",
+  "nameKey": "heroPixel",
+  "species": "pixel",
+  "palette": {
+    "skin": "#f6c9a0",
+    "hair": "#6b3f2a",
+    "shirt": "#3fb68b",
+    "pants": "#4a62a8",
+    "dark": "#8a5a3a",
+    "leather": "#8a5a3a",
+    "accent": "#ffcf4a"
+  },
+  "flagColors": [
+    "#d62828",
+    "#ffffff"
+  ]
+}

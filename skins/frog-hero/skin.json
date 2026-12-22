@@ -1,0 +1,16 @@
+{
+  "id": "frog-hero",
+  "role": "frog-hero",
+  "nameKey": "heroFrog",
+  "species": "frog",
+  "palette": {
+    "skin": "#7ccb5c",
+    "light": "#fff3c4",
+    "shirt": "#f29a4a",
+    "pants": "#5aa544"
+  },
+  "flagColors": [
+    "#d62828",
+    "#ffffff"
+  ]
+}

@@ -1,3 +1,4 @@
+import { creaturePainters } from './creatures.js';
 import {
   interpolatePosition,
   mapSemaphorePositionsToViewerSides,
@@ -140,10 +141,6 @@ function drawCatCharacter(context, canvasWidth, canvasHeight, skin) {
   const earColor = palette.ear ?? '#f3a5b6';
   const shirtColor = palette.shirt ?? '#a9d8f2';
   const outlineColor = '#493b48';
-  const armLength = Math.min(canvasWidth * 0.26, 76 * scale);
-  const leftShoulder = { x: centerX - 20 * scale, y: shoulderY };
-  const rightShoulder = { x: centerX + 20 * scale, y: shoulderY };
-  const { viewerLeftPosition, viewerRightPosition } = mapSemaphorePositionsToViewerSides(skin);
 
   context.strokeStyle = outlineColor;
   context.lineWidth = 9 * scale;
@@ -257,7 +254,18 @@ function drawCatCharacter(context, canvasWidth, canvasHeight, skin) {
   context.strokeStyle = outlineColor;
   context.lineWidth = 1.8 * scale;
   context.stroke();
+}
 
+function drawArms(context, canvasWidth, canvasHeight, skin) {
+  const scale = Math.min(canvasWidth / 300, canvasHeight / 290);
+  const centerX = canvasWidth / 2;
+  const shoulderY = canvasHeight * 0.49;
+  const furColor = skin.palette?.skin ?? '#ffe2b8';
+  const shirtColor = skin.palette?.shirt ?? '#a9d8f2';
+  const armLength = Math.min(canvasWidth * 0.26, 76 * scale);
+  const leftShoulder = { x: centerX - 20 * scale, y: shoulderY };
+  const rightShoulder = { x: centerX + 20 * scale, y: shoulderY };
+  const { viewerLeftPosition, viewerRightPosition } = mapSemaphorePositionsToViewerSides(skin);
   const colors = skin.armColors ?? {};
   const viewerLeftArmColor = colors.right ?? shirtColor;
   const viewerRightArmColor = colors.left ?? shirtColor;
@@ -269,8 +277,21 @@ function drawCatCharacter(context, canvasWidth, canvasHeight, skin) {
   drawArmSignal(context, rightArm, scale);
 }
 
+function drawCreature(context, canvasWidth, canvasHeight, skin, paint) {
+  const scale = Math.min(canvasWidth / 300, canvasHeight / 290);
+
+  context.save();
+  context.translate(canvasWidth / 2, canvasHeight * 0.49);
+  context.scale(scale, scale);
+  paint(context, skin.palette);
+  context.restore();
+}
+
 function drawCharacter(context, canvasWidth, canvasHeight, skin) {
-  drawCatCharacter(context, canvasWidth, canvasHeight, skin);
+  const paint = creaturePainters[skin.species];
+  if (paint) drawCreature(context, canvasWidth, canvasHeight, skin, paint);
+  else drawCatCharacter(context, canvasWidth, canvasHeight, skin);
+  drawArms(context, canvasWidth, canvasHeight, skin);
 }
 
 export function drawCharacterFrame(canvas, skin, fromPose, toPose, progress, reducedMotion = false, armColors = {}) {

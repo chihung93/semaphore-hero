@@ -1,0 +1,19 @@
+{
+  "id": "superhero-hero",
+  "role": "superhero-hero",
+  "nameKey": "heroSuperhero",
+  "species": "superhero",
+  "palette": {
+    "skin": "#f6c9a0",
+    "hair": "#9a5236",
+    "light": "#fff1c2",
+    "shirt": "#5b8def",
+    "pants": "#6a4fc0",
+    "cape": "#f58a3c",
+    "accent": "#ffd54a"
+  },
+  "flagColors": [
+    "#d62828",
+    "#ffffff"
+  ]
+}

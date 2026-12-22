@@ -6,5 +6,8 @@ export function getSkins() {
 }
 
 export function getSkin(id) {
-  return skins.find((skin) => skin.role === id) ?? skins[0] ?? null;
+  return skins.find((skin) => skin.role === id)
+    ?? skins.find((skin) => skin.role === 'cute-cat-hero')
+    ?? skins[0]
+    ?? null;
 }

@@ -1,0 +1,17 @@
+{
+  "id": "panda-hero",
+  "role": "panda-hero",
+  "nameKey": "heroPanda",
+  "species": "panda",
+  "palette": {
+    "skin": "#ffffff",
+    "light": "#fff6d8",
+    "dark": "#3f3b4a",
+    "shirt": "#f2b63d",
+    "pants": "#3f3b4a"
+  },
+  "flagColors": [
+    "#d62828",
+    "#ffffff"
+  ]
+}

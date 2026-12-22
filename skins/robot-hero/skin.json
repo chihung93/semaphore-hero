@@ -1,0 +1,18 @@
+{
+  "id": "robot-hero",
+  "role": "robot-hero",
+  "nameKey": "heroRobot",
+  "species": "robot",
+  "palette": {
+    "skin": "#dce7f0",
+    "dark": "#8296ab",
+    "shirt": "#a9bfd3",
+    "pants": "#5f7893",
+    "screen": "#1d2c44",
+    "accent": "#5fe3f0"
+  },
+  "flagColors": [
+    "#d62828",
+    "#ffffff"
+  ]
+}

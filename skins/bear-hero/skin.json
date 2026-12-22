@@ -1,0 +1,18 @@
+{
+  "id": "bear-hero",
+  "role": "bear-hero",
+  "nameKey": "heroBear",
+  "species": "bear",
+  "palette": {
+    "skin": "#b9794a",
+    "ear": "#e8b48a",
+    "light": "#f3d3ae",
+    "shirt": "#8fb8de",
+    "pants": "#5b7596",
+    "accent": "#4fae6a"
+  },
+  "flagColors": [
+    "#d62828",
+    "#ffffff"
+  ]
+}

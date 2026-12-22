@@ -1,0 +1,21 @@
+{
+  "id": "astronaut-hero",
+  "role": "astronaut-hero",
+  "nameKey": "heroAstronaut",
+  "species": "astronaut",
+  "palette": {
+    "skin": "#f58a3c",
+    "face": "#f6c9a0",
+    "hair": "#5a3a2c",
+    "light": "#cfd9e6",
+    "dark": "#8a99b0",
+    "shirt": "#f2f5fa",
+    "pants": "#8a99b0",
+    "screen": "#27406b",
+    "accent": "#f58a3c"
+  },
+  "flagColors": [
+    "#d62828",
+    "#ffffff"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "bird-hero",
+  "role": "bird-hero",
+  "nameKey": "heroBird",
+  "species": "bird",
+  "palette": {
+    "skin": "#58aee8",
+    "light": "#f4fbff",
+    "dark": "#2f78bd",
+    "shirt": "#58aee8",
+    "pants": "#2f78bd",
+    "accent": "#ffb02e"
+  },
+  "flagColors": [
+    "#d62828",
+    "#ffffff"
+  ]
+}

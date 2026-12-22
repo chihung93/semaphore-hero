@@ -1,0 +1,17 @@
+{
+  "id": "fox-hero",
+  "role": "fox-hero",
+  "nameKey": "heroFox",
+  "species": "fox",
+  "palette": {
+    "skin": "#f0883e",
+    "light": "#fff1df",
+    "dark": "#6b3f35",
+    "shirt": "#58b09c",
+    "pants": "#3f6f7d"
+  },
+  "flagColors": [
+    "#d62828",
+    "#ffffff"
+  ]
+}

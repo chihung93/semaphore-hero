@@ -1,0 +1,20 @@
+{
+  "id": "pencil-hero",
+  "role": "pencil-hero",
+  "nameKey": "heroPencil",
+  "species": "pencil",
+  "palette": {
+    "skin": "#ffdf75",
+    "light": "#f6d9ad",
+    "dark": "#3f3b4a",
+    "shirt": "#ffc93c",
+    "pants": "#5b7596",
+    "ear": "#f5919f",
+    "metal": "#c3ced9",
+    "accent": "#eda928"
+  },
+  "flagColors": [
+    "#d62828",
+    "#ffffff"
+  ]
+}
