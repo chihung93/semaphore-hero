@@ -103,8 +103,13 @@ function drawArm(context, shoulder, pose, length, color, skinColor, flagColors, 
   context.lineWidth = 14 * scale;
   context.lineCap = 'round';
   context.stroke();
-  drawFlag(context, end, vector, flagColors, scale);
-  drawHand(context, end, skinColor, scale);
+
+  return { end, vector, skinColor, flagColors };
+}
+
+function drawArmSignal(context, arm, scale) {
+  drawFlag(context, arm.end, arm.vector, arm.flagColors, scale);
+  drawHand(context, arm.end, arm.skinColor, scale);
 }
 
 function drawBottom(context, clothing, palette, centerX, waistY, scale) {
@@ -318,9 +323,6 @@ function drawCatCharacter(context, canvasWidth, canvasHeight, skin) {
   context.fill();
   context.globalAlpha = 1;
 
-  drawArm(context, leftShoulder, viewerLeftPosition, armLength, shirtColor, furColor, skin.flagColors, scale);
-  drawArm(context, rightShoulder, viewerRightPosition, armLength, shirtColor, furColor, skin.flagColors, scale);
-
   context.fillStyle = outlineColor;
   context.beginPath();
   context.moveTo(centerX - 34 * scale, faceY - 13 * scale);
@@ -395,6 +397,11 @@ function drawCatCharacter(context, canvasWidth, canvasHeight, skin) {
   context.strokeStyle = outlineColor;
   context.lineWidth = 1.8 * scale;
   context.stroke();
+
+  const leftArm = drawArm(context, leftShoulder, viewerLeftPosition, armLength, shirtColor, furColor, skin.flagColors, scale);
+  const rightArm = drawArm(context, rightShoulder, viewerRightPosition, armLength, shirtColor, furColor, skin.flagColors, scale);
+  drawArmSignal(context, leftArm, scale);
+  drawArmSignal(context, rightArm, scale);
 }
 
 function drawCharacter(context, canvasWidth, canvasHeight, skin) {
@@ -458,8 +465,25 @@ function drawCharacter(context, canvasWidth, canvasHeight, skin) {
   context.globalAlpha = 1;
   drawHeadwear(context, clothing.headwear, centerX, headY, palette, scale);
 
-  drawArm(context, leftShoulder, viewerLeftPosition, armLength, shirtColor, skinColor, skin.flagColors, scale);
-  drawArm(context, rightShoulder, viewerRightPosition, armLength, shirtColor, skinColor, skin.flagColors, scale);
+  context.fillStyle = '#100e20';
+  context.fillRect(centerX - 9 * scale, headY + 14 * scale, 4 * scale, 4 * scale);
+  context.fillRect(centerX + 5 * scale, headY + 14 * scale, 4 * scale, 4 * scale);
+  context.fillRect(centerX - 4 * scale, headY + 27 * scale, 8 * scale, 2 * scale);
+
+  if (skin?.species === 'sparrow') {
+    context.fillStyle = '#d97925';
+    context.beginPath();
+    context.moveTo(centerX - 4 * scale, headY + 7 * scale);
+    context.lineTo(centerX + 4 * scale, headY + 7 * scale);
+    context.lineTo(centerX, headY + 14 * scale);
+    context.closePath();
+    context.fill();
+  }
+
+  const leftArm = drawArm(context, leftShoulder, viewerLeftPosition, armLength, shirtColor, skinColor, skin.flagColors, scale);
+  const rightArm = drawArm(context, rightShoulder, viewerRightPosition, armLength, shirtColor, skinColor, skin.flagColors, scale);
+  drawArmSignal(context, leftArm, scale);
+  drawArmSignal(context, rightArm, scale);
 
   if (clothing.suspenders) {
     context.strokeStyle = palette.suspenders ?? '#1f3a68';
@@ -506,21 +530,6 @@ function drawCharacter(context, canvasWidth, canvasHeight, skin) {
 
   drawBottom(context, clothing, palette, centerX, waistY + 45 * scale, scale);
   drawFootwear(context, clothing, palette, skinColor, centerX, canvasHeight, scale);
-
-  context.fillStyle = '#100e20';
-  context.fillRect(centerX - 9 * scale, headY + 14 * scale, 4 * scale, 4 * scale);
-  context.fillRect(centerX + 5 * scale, headY + 14 * scale, 4 * scale, 4 * scale);
-  context.fillRect(centerX - 4 * scale, headY + 27 * scale, 8 * scale, 2 * scale);
-
-  if (skin?.species === 'sparrow') {
-    context.fillStyle = '#d97925';
-    context.beginPath();
-    context.moveTo(centerX - 4 * scale, headY + 7 * scale);
-    context.lineTo(centerX + 4 * scale, headY + 7 * scale);
-    context.lineTo(centerX, headY + 14 * scale);
-    context.closePath();
-    context.fill();
-  }
 }
 
 export function drawCharacterFrame(canvas, skin, fromPose, toPose, progress, reducedMotion = false) {
