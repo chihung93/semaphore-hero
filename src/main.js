@@ -201,8 +201,8 @@ function renderPlayerPose(fromPose, toPose = fromPose, progress = 1, reducedMoti
   }
   const fraction = reducedMotion ? 1 : transitionProgress(progress);
   playerPose = {
-    leftPosition: interpolatePosition(fromPose.leftPosition, toPose.leftPosition, fraction),
-    rightPosition: interpolatePosition(fromPose.rightPosition, toPose.rightPosition, fraction),
+    leftPosition: interpolatePosition(fromPose.leftPosition, toPose.leftPosition, fraction, 'LH'),
+    rightPosition: interpolatePosition(fromPose.rightPosition, toPose.rightPosition, fraction, 'RH'),
   };
 }
 
@@ -217,8 +217,8 @@ function renderChartPose(fromPose, toPose = fromPose, progress = 1, reducedMotio
   }
   const fraction = reducedMotion ? 1 : transitionProgress(progress);
   chartCurrentPose = {
-    leftPosition: interpolatePosition(fromPose.leftPosition, toPose.leftPosition, fraction),
-    rightPosition: interpolatePosition(fromPose.rightPosition, toPose.rightPosition, fraction),
+    leftPosition: interpolatePosition(fromPose.leftPosition, toPose.leftPosition, fraction, 'LH'),
+    rightPosition: interpolatePosition(fromPose.rightPosition, toPose.rightPosition, fraction, 'RH'),
   };
 }
 

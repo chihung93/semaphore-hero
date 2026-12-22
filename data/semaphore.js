@@ -22,7 +22,7 @@ export const semaphore = Object.freeze({
   F: letter('F', 6, 0),
   G: letter('G', 7, 0),
   H: letter('H', 1, 2),
-  I: letter('I', 1, 4),
+  I: letter('I', 1, 3),
   J: letter('J', 6, 4),
   K: letter('K', 4, 1),
   L: letter('L', 5, 1),

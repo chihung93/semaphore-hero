@@ -7,11 +7,25 @@ export function mapSemaphorePositionsToViewerSides({ leftPosition, rightPosition
   };
 }
 
-export function interpolatePosition(from, to, progress) {
+export function interpolatePosition(from, to, progress, anatomicalSide) {
   const amount = Math.max(0, Math.min(1, progress));
-  const difference = ((to - from + 4) % 8 + 8) % 8 - 4;
+  const liftForPosition = (position) => {
+    const normalized = ((position % 8) + 8) % 8;
+    if (anatomicalSide === 'RH') {
+      if (normalized <= 5) return normalized * 45;
+      if (normalized >= 7) return (normalized - 8) * 45;
+    } else if (anatomicalSide === 'LH') {
+      if (normalized <= 1) return -normalized * 45;
+      if (normalized >= 3) return (8 - normalized) * 45;
+    }
+    throw new RangeError(`Unsupported ${anatomicalSide} arm position: ${position}`);
+  };
+  const fromLift = liftForPosition(from);
+  const toLift = liftForPosition(to);
+  const lift = fromLift + (toLift - fromLift) * amount;
+  const position = anatomicalSide === 'RH' ? lift / 45 : -lift / 45;
 
-  return ((from + difference * amount) % 8 + 8) % 8;
+  return ((position % 8) + 8) % 8;
 }
 
 export function transitionProgress(progress, transitionFraction = poseTransitionFraction) {

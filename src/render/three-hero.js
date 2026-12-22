@@ -438,8 +438,8 @@ export function createThreeHeroView(canvas, { onReady = () => {}, onUnavailable 
     setPose(fromPose, toPose = fromPose, progress = 1, reducedMotion = false) {
       const fraction = reducedMotion ? 1 : transitionProgress(progress);
       pose = {
-        leftPosition: interpolatePosition(fromPose.leftPosition, toPose.leftPosition, fraction),
-        rightPosition: interpolatePosition(fromPose.rightPosition, toPose.rightPosition, fraction),
+        leftPosition: interpolatePosition(fromPose.leftPosition, toPose.leftPosition, fraction, 'LH'),
+        rightPosition: interpolatePosition(fromPose.rightPosition, toPose.rightPosition, fraction, 'RH'),
       };
       renderPose();
     },

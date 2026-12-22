@@ -24,8 +24,10 @@ test('uses anatomical arm positions in the supported range', () => {
   }
 });
 
-test('does not assign the same pose to two distinct signals', () => {
-  const pairs = Object.values(semaphore).map(({ leftPosition, rightPosition }) => `${leftPosition},${rightPosition}`);
+test('does not assign the same pose to two distinct signals regardless of hand order', () => {
+  const pairs = Object.values(semaphore).map(({ leftPosition, rightPosition }) => [leftPosition, rightPosition]
+    .sort((left, right) => left - right)
+    .join(','));
 
   assert.equal(new Set(pairs).size, pairs.length);
 });

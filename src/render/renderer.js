@@ -543,8 +543,8 @@ export function drawCharacterFrame(canvas, skin, fromPose, toPose, progress, red
 
   const amount = reducedMotion ? 1 : transitionProgress(progress);
   const pose = {
-    leftPosition: interpolatePosition(fromPose.leftPosition, toPose.leftPosition, amount),
-    rightPosition: interpolatePosition(fromPose.rightPosition, toPose.rightPosition, amount),
+    leftPosition: interpolatePosition(fromPose.leftPosition, toPose.leftPosition, amount, 'LH'),
+    rightPosition: interpolatePosition(fromPose.rightPosition, toPose.rightPosition, amount, 'RH'),
   };
 
   drawCharacter(output, width, height, { ...skin, ...pose });

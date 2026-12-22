@@ -19,10 +19,12 @@ test('eases in and out rather than starting and stopping abruptly', () => {
   assert.ok(transitionProgress(0.19) > 0.95);
 });
 
-test('interpolates Semaphore positions along the shortest clock-face path', () => {
-  assert.equal(interpolatePosition(7, 1, 0.5), 0);
-  assert.equal(interpolatePosition(0, 7, 0.5), 7.5);
-  assert.equal(interpolatePosition(2, 6, 0.25), 1);
+test('interpolates both anatomical arms on lift rather than the shortest clock-face path', () => {
+  assert.deepEqual([0, 1 / 3, 2 / 3, 1].map((progress) => interpolatePosition(1, 4, progress, 'RH')), [1, 2, 3, 4]);
+  assert.equal(interpolatePosition(5, 7, 0.5, 'RH'), 2);
+  assert.equal(interpolatePosition(3, 1, 0.5, 'LH'), 6);
+  assert.equal(interpolatePosition(7, 1, 0.5, 'RH'), 0);
+  assert.equal(interpolatePosition(0, 7, 0.5, 'LH'), 7.5);
 });
 
 test('maps anatomical left and right arms to the opposite viewer sides', () => {

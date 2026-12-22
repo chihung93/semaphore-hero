@@ -30,7 +30,7 @@ test('matches ANBG anatomical left and right arm positions for every signal', ()
     F: [6, 0],
     G: [7, 0],
     H: [1, 2],
-    I: [1, 4],
+    I: [1, 3],
     J: [6, 4],
     K: [4, 1],
     L: [5, 1],
@@ -58,6 +58,7 @@ test('matches ANBG anatomical left and right arm positions for every signal', ()
   ]));
 
   assert.deepEqual(actualPositions, expectedPositions);
+  assert.notDeepEqual(actualPositions.I, actualPositions.K);
 });
 
 test('the rest signal maps both arms to the six o’clock position', () => {

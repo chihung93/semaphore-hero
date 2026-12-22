@@ -34,7 +34,7 @@ test('renders 2D heroes directly at device resolution with two visible flag pole
       canvas,
       { palette: {}, clothing: {}, flagColors: ['#d62828', '#ffffff'] },
       { leftPosition: 0, rightPosition: 0 },
-      { leftPosition: 2, rightPosition: 6 },
+      { leftPosition: 6, rightPosition: 5 },
       1,
       true,
     );
@@ -61,10 +61,16 @@ test('renders ANBG hand positions on the correct viewer sides for both 2D charac
   const diagonal = Math.SQRT1_2;
   const poses = [
     { token: 'A', leftPosition: 0, rightPosition: 1, viewerLeft: [-diagonal, diagonal], viewerRight: [0, 1] },
+    { token: 'B', leftPosition: 0, rightPosition: 2, viewerLeft: [-1, 0], viewerRight: [0, 1] },
     { token: 'E', leftPosition: 5, rightPosition: 0, viewerLeft: [0, 1], viewerRight: [diagonal, -diagonal] },
+    { token: 'F', leftPosition: 6, rightPosition: 0, viewerLeft: [0, 1], viewerRight: [1, 0] },
     { token: 'H', leftPosition: 1, rightPosition: 2, viewerLeft: [-1, 0], viewerRight: [-diagonal, diagonal] },
-    { token: 'I', leftPosition: 1, rightPosition: 4, viewerLeft: [0, -1], viewerRight: [-diagonal, diagonal] },
+    { token: 'I', leftPosition: 1, rightPosition: 3, viewerLeft: [-diagonal, -diagonal], viewerRight: [-diagonal, diagonal] },
     { token: 'K', leftPosition: 4, rightPosition: 1, viewerLeft: [-diagonal, diagonal], viewerRight: [0, -1] },
+    { token: 'O', leftPosition: 3, rightPosition: 2, viewerLeft: [-1, 0], viewerRight: [-diagonal, -diagonal] },
+    { token: 'W', leftPosition: 6, rightPosition: 5, viewerLeft: [diagonal, -diagonal], viewerRight: [1, 0] },
+    { token: 'X', leftPosition: 7, rightPosition: 5, viewerLeft: [diagonal, -diagonal], viewerRight: [diagonal, diagonal] },
+    { token: 'Z', leftPosition: 6, rightPosition: 7, viewerLeft: [diagonal, diagonal], viewerRight: [1, 0] },
   ];
 
   try {
@@ -126,7 +132,7 @@ test('renders a simple cat mascot over a transparent canvas', () => {
         flagColors: ['#d62828', '#ffffff'],
       },
       { leftPosition: 0, rightPosition: 0 },
-      { leftPosition: 2, rightPosition: 6 },
+      { leftPosition: 6, rightPosition: 5 },
       1,
       true,
     );
